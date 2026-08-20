@@ -31,7 +31,7 @@ export function About() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
             <motion.div style={{ scale: imageScale }} className="absolute inset-0">
               <Image
-                src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1400&q=80"
+                src="/1.jpeg"
                 alt="The Address team reviewing a construction project"
                 fill
                 sizes="(min-width: 1024px) 40vw, 90vw"

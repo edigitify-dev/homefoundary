@@ -62,7 +62,7 @@ export function WhyChooseUs() {
               className="relative h-72 sm:h-96 lg:h-auto"
             >
               <Image
-                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80"
+                src="/2.jpeg"
                 alt="A South Delhi development represented by The Address"
                 fill
                 sizes="(min-width: 1024px) 45vw, 100vw"

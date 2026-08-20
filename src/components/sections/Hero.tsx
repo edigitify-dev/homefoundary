@@ -7,7 +7,7 @@ import { useRef } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 
-const headline = "Real Estate & Construction, Done Right";
+const headlineLines = ["Real Estate & Construction,", "Done Right"];
 
 const wordVariants = {
   hidden: { y: "110%" },
@@ -28,7 +28,6 @@ export function Hero() {
   const bgScale = useTransform(scrollYProgress, [0, 1], [1.08, 1.28]);
   const contentY = useTransform(scrollYProgress, [0, 1], [0, 140]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-  const ringRotate = useTransform(scrollYProgress, [0, 1], [0, 60]);
 
   return (
     <section
@@ -43,19 +42,13 @@ export function Hero() {
         <div
           className="h-full w-full bg-cover bg-center"
           style={{
-            backgroundImage:
-              "url(https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2400&q=80)",
+            backgroundImage: "url(/h.png)",
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/30" />
         <div className="absolute inset-0 bg-gradient-to-r from-sky-900/40 via-transparent to-transparent" />
       </motion.div>
 
-      <motion.div
-        style={{ rotate: ringRotate }}
-        aria-hidden
-        className="pointer-events-none absolute -right-[18vw] -top-[18vw] hidden h-[55vw] w-[55vw] rounded-full border border-sky-300/20 md:block"
-      />
       <motion.div
         aria-hidden
         className="pointer-events-none absolute right-[6vw] top-[10vh] hidden h-40 w-40 rounded-full bg-sky-400/25 blur-3xl animate-float md:block"
@@ -79,30 +72,40 @@ export function Hero() {
           20+ Years in South Delhi Real Estate
         </motion.p>
 
-        <h1 className="max-w-6xl font-display text-[13vw] font-medium leading-[1.05] text-cream sm:text-[9vw] lg:text-[6.4vw]">
-          {headline.split(" ").map((word, i) => (
-            <span
-              key={word}
-              className="-mb-[0.18em] mr-[0.28em] inline-block overflow-hidden pb-[0.18em] align-top"
-            >
-              <motion.span
-                custom={i}
-                initial="hidden"
-                animate="visible"
-                variants={wordVariants}
-                className="inline-block"
-              >
-                {word}
-              </motion.span>
-            </span>
-          ))}
+        <h1 className="max-w-6xl font-display text-[7.5vw] font-medium leading-[1.05] text-cream sm:text-[5.2vw] lg:text-[3.6vw]">
+          {(() => {
+            let wordIndex = 0;
+            return headlineLines.map((line) => (
+              <span key={line} className="block">
+                {line.split(" ").map((word) => {
+                  const i = wordIndex++;
+                  return (
+                    <span
+                      key={word}
+                      className="-mb-[0.18em] mr-[0.28em] inline-block overflow-hidden pb-[0.18em] align-top"
+                    >
+                      <motion.span
+                        custom={i}
+                        initial="hidden"
+                        animate="visible"
+                        variants={wordVariants}
+                        className="inline-block"
+                      >
+                        {word}
+                      </motion.span>
+                    </span>
+                  );
+                })}
+              </span>
+            ));
+          })()}
         </h1>
 
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.3, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-8 max-w-xl text-base leading-relaxed text-cream/70 sm:text-lg"
+          className="mt-8 max-w-xl text-sm leading-relaxed text-cream/70 sm:text-base"
         >
           {siteConfig.description}
         </motion.p>
