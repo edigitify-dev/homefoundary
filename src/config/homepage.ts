@@ -48,8 +48,7 @@ export const integratedServices: SolutionItem[] = [
     title: "Legal Assistance",
     description:
       "End-to-end legal support for property transactions, documentation, and regulatory compliance.",
-    image:
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80",
+    image: "/property/property-1.jpeg",
   },
   {
     id: "accounting",
@@ -57,8 +56,7 @@ export const integratedServices: SolutionItem[] = [
     title: "Accounting & Financial Advisory",
     description:
       "Transparent, efficient financial management for every project, from budgeting through to closing.",
-    image:
-      "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1600&q=80",
+    image: "/property/property-2.jpeg",
   },
   {
     id: "construction-planning",
@@ -66,8 +64,7 @@ export const integratedServices: SolutionItem[] = [
     title: "Construction Planning & Execution",
     description:
       "Quality, safety, and timely delivery built into every stage of construction, from foundation to finish.",
-    image:
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80",
+    image: "/property/property-3.jpeg",
   },
   {
     id: "approvals",
@@ -75,8 +72,7 @@ export const integratedServices: SolutionItem[] = [
     title: "Project Approvals & Coordination",
     description:
       "Hands-on coordination with authorities and stakeholders to keep every approval moving on schedule.",
-    image:
-      "https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=1600&q=80",
+    image: "/property/property-4.jpeg",
   },
   {
     id: "advisory",
@@ -84,8 +80,7 @@ export const integratedServices: SolutionItem[] = [
     title: "Real Estate Advisory",
     description:
       "Strategic guidance for investments, collaborations, and property development opportunities.",
-    image:
-      "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1600&q=80",
+    image: "/property/property-5.jpeg",
   },
 ];
 
@@ -98,8 +93,7 @@ export const legacyPartners: LegacyPartner[] = [
       "Ten years of experience in purchase, finance, and construction activities, providing valuable insight into the South Delhi real estate and construction sector.",
     stat: "10+",
     statLabel: "Years of experience",
-    image:
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80",
+    image: "/property/property-1.jpeg",
   },
   {
     id: "earthz-urban-spaces",
@@ -109,8 +103,7 @@ export const legacyPartners: LegacyPartner[] = [
       "Leadership experience in overseeing real estate development and strategic business growth.",
     stat: "Leadership",
     statLabel: "Development & growth",
-    image:
-      "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1800&q=80",
+    image: "/property/property-3.jpeg",
   },
   {
     id: "indus-homes",
@@ -120,8 +113,7 @@ export const legacyPartners: LegacyPartner[] = [
       "Expertise in managing residential development projects and driving operational excellence.",
     stat: "Excellence",
     statLabel: "Operational focus",
-    image:
-      "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1800&q=80",
+    image: "/property/property-5.jpeg",
   },
 ];
 
