@@ -23,7 +23,7 @@ export function Header() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-500",
         scrolled
-          ? "border-b border-ink/10 bg-cream/90 backdrop-blur-md"
+          ? "bg-sky-900/95 backdrop-blur-md shadow-sm border-b border-transparent"
           : "border-b border-transparent bg-transparent",
       )}
     >
@@ -35,7 +35,10 @@ export function Header() {
             width={132}
             height={80}
             priority
-            className="h-12 w-auto object-contain brightness-0 sm:h-14"
+            className={cn(
+              "h-12 w-auto object-contain sm:h-14 transition-all duration-300",
+              !scrolled && "brightness-0 invert"
+            )}
           />
         </Link>
 
@@ -44,10 +47,7 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className={cn(
-                "text-sm font-medium tracking-wide transition-colors",
-                scrolled ? "text-ink/70 hover:text-ink" : "text-ink/80 hover:text-ink",
-              )}
+              className="text-sm font-medium tracking-wide transition-colors text-cream/90 hover:text-white"
             >
               {item.title}
             </Link>
@@ -72,15 +72,15 @@ export function Header() {
         >
           <motion.span
             animate={open ? { rotate: 45, y: 5 } : { rotate: 0, y: 0 }}
-            className="h-px w-6 bg-ink"
+            className="h-px w-6 bg-cream"
           />
           <motion.span
             animate={open ? { opacity: 0 } : { opacity: 1 }}
-            className="h-px w-6 bg-ink"
+            className="h-px w-6 bg-cream"
           />
           <motion.span
             animate={open ? { rotate: -45, y: -5 } : { rotate: 0, y: 0 }}
-            className="h-px w-6 bg-ink"
+            className="h-px w-6 bg-cream"
           />
         </button>
       </div>

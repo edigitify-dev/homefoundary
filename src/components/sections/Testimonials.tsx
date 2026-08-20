@@ -56,7 +56,7 @@ export function Testimonials() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/70 to-ink/50" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_0%,var(--color-ink)_85%)]" />
 
-      <div className="relative mx-auto max-w-3xl px-6 text-center lg:px-10">
+      <div className="relative mx-auto max-w-7xl px-6 text-center lg:px-10">
         <p className="mb-6 flex items-center justify-center gap-3 text-xs font-medium uppercase tracking-[0.35em] text-sky-300">
           <span className="h-px w-10 bg-sky-300/70" />
           Client stories

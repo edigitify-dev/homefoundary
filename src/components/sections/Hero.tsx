@@ -67,7 +67,7 @@ export function Hero() {
 
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-20 lg:px-10"
+        className="relative z-10 w-full px-6 pt-20 lg:px-10"
       >
         <motion.p
           initial={{ opacity: 0, y: 16 }}
@@ -79,7 +79,7 @@ export function Hero() {
           20+ Years in South Delhi Real Estate
         </motion.p>
 
-        <h1 className="max-w-4xl font-display text-[13vw] font-medium leading-[1.05] text-cream sm:text-[9vw] lg:text-[6.4vw]">
+        <h1 className="max-w-6xl font-display text-[13vw] font-medium leading-[1.05] text-cream sm:text-[9vw] lg:text-[6.4vw]">
           {headline.split(" ").map((word, i) => (
             <span
               key={word}
@@ -102,7 +102,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.3, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-8 max-w-md text-base leading-relaxed text-cream/70 sm:text-lg"
+          className="mt-8 max-w-xl text-base leading-relaxed text-cream/70 sm:text-lg"
         >
           {siteConfig.description}
         </motion.p>

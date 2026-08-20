@@ -33,7 +33,7 @@ export function DVSNetworkCTA() {
         className="pointer-events-none absolute -right-24 bottom-0 h-[24rem] w-[24rem] bg-sand-300/40 blur-[90px] animate-blob [animation-delay:-6s]"
       />
 
-      <div className="relative mx-auto max-w-4xl px-6 text-center lg:px-10">
+      <div className="relative mx-auto max-w-7xl px-6 text-center lg:px-10">
         <p className="mb-6 flex items-center justify-center gap-3 text-xs font-medium uppercase tracking-[0.35em] text-sky-600">
           <span className="h-px w-10 bg-sky-500" />
           The Address
