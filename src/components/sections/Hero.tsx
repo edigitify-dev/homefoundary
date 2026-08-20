@@ -125,24 +125,6 @@ export function Hero() {
         </motion.div>
       </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 2 }}
-        style={{ opacity: contentOpacity }}
-        className="absolute bottom-10 right-6 z-10 hidden flex-col items-center gap-3 lg:right-10 lg:flex"
-      >
-        <span className="rotate-90 whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.35em] text-cream/60">
-          Scroll
-        </span>
-        <span className="relative h-16 w-px overflow-hidden bg-cream/20">
-          <motion.span
-            animate={{ y: ["-100%", "100%"] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute inset-x-0 top-0 h-1/2 bg-sky-300"
-          />
-        </span>
-      </motion.div>
     </section>
   );
 }
