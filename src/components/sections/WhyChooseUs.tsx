@@ -48,7 +48,7 @@ export function WhyChooseUs() {
             <span className="h-px w-10 bg-sky-500" />
           </p>
           <h2 className="font-display text-4xl font-medium text-ink sm:text-5xl">
-            The difference is in the details.
+            Your trusted partner, one roof at a time.
           </h2>
         </div>
 
@@ -63,7 +63,7 @@ export function WhyChooseUs() {
             >
               <Image
                 src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80"
-                alt="A private residence represented by The Address at dusk"
+                alt="A South Delhi development represented by The Address"
                 fill
                 sizes="(min-width: 1024px) 45vw, 100vw"
                 className="object-cover"
@@ -72,7 +72,7 @@ export function WhyChooseUs() {
 
               <blockquote className="absolute inset-x-8 bottom-8 lg:inset-x-10 lg:bottom-10">
                 <p className="font-display text-2xl italic leading-snug text-cream sm:text-3xl">
-                  &ldquo;Quiet expertise, exceptional outcomes.&rdquo;
+                  &ldquo;A one-stop shop for every real estate & construction need.&rdquo;
                 </p>
               </blockquote>
             </motion.div>

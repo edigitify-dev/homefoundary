@@ -63,7 +63,7 @@ export function Testimonials() {
           <span className="h-px w-10 bg-sky-300/70" />
         </p>
         <h2 className="mx-auto max-w-xl font-display text-4xl font-medium text-cream sm:text-5xl">
-          Trusted by families who value discretion.
+          Trusted by landowners, investors & partners.
         </h2>
 
         <div className="relative mt-16 min-h-[19rem] sm:min-h-[16rem]">

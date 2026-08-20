@@ -106,11 +106,11 @@ export function Services() {
         <div className="mx-auto mb-4 max-w-xl text-center">
           <p className="mb-6 flex items-center justify-center gap-3 text-xs font-medium uppercase tracking-[0.35em] text-sky-600">
             <span className="h-px w-10 bg-sky-500" />
-            What we do
+            Our core services
             <span className="h-px w-10 bg-sky-500" />
           </p>
           <h2 className="font-display text-4xl font-medium text-ink sm:text-5xl">
-            Full-service, from search to settled.
+            Full-service, from planning to handover.
           </h2>
         </div>
 

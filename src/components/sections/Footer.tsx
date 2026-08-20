@@ -17,7 +17,7 @@ const columns = [
     title: "Company",
     links: [
       { title: "About Us", href: "#about" },
-      { title: "Our Projects", href: "#projects" },
+      { title: "Our Legacy", href: "#legacy" },
       { title: "Careers", href: "#contact" },
       { title: "Press", href: "#contact" },
     ],

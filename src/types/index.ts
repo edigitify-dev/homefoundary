@@ -22,19 +22,15 @@ export interface FeatureItem {
   icon: "compass" | "key" | "shield" | "handshake";
 }
 
-export interface Property {
+export interface SolutionItem {
   id: string;
-  name: string;
-  location: string;
-  price: string;
-  type: string;
-  beds: number;
-  baths: number;
-  area: string;
+  tag: string;
+  title: string;
+  description: string;
   image: string;
 }
 
-export interface Project {
+export interface LegacyPartner {
   id: string;
   name: string;
   category: string;

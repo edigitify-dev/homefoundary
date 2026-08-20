@@ -36,7 +36,7 @@ export function DVSNetworkCTA() {
       <div className="relative mx-auto max-w-4xl px-6 text-center lg:px-10">
         <p className="mb-6 flex items-center justify-center gap-3 text-xs font-medium uppercase tracking-[0.35em] text-sky-600">
           <span className="h-px w-10 bg-sky-500" />
-          The Address Network
+          The Address
           <span className="h-px w-10 bg-sky-500" />
         </p>
 
@@ -44,12 +44,12 @@ export function DVSNetworkCTA() {
           style={{ scale, opacity }}
           className="font-display text-4xl font-medium leading-tight text-ink sm:text-5xl lg:text-6xl"
         >
-          Ready to find an address that defines your legacy?
+          Ready to build your next address with us?
         </motion.h2>
 
         <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-ink-soft sm:text-base">
-          Whether you&apos;re buying, selling, or building a partnership with our
-          network of agents and developers, our team responds within one business day.
+          Whether it&apos;s a collaboration, plot purchase, turnkey development, or
+          project management consultancy, our team responds within one business day.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">

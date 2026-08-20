@@ -7,7 +7,7 @@ import { useRef } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 
-const headline = "Homes That Define Legacy";
+const headline = "Real Estate & Construction, Done Right";
 
 const wordVariants = {
   hidden: { y: "110%" },
@@ -76,7 +76,7 @@ export function Hero() {
           className="mb-6 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.35em] text-sky-200"
         >
           <span className="h-px w-10 bg-sky-300/70" />
-          Boutique Real Estate House
+          20+ Years in South Delhi Real Estate
         </motion.p>
 
         <h1 className="max-w-4xl font-display text-[13vw] font-medium leading-[1.05] text-cream sm:text-[9vw] lg:text-[6.4vw]">
@@ -113,8 +113,8 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 1.5, ease: [0.16, 1, 0.3, 1] }}
           className="mt-10 flex flex-wrap items-center gap-4"
         >
-          <Link href="#properties" className={buttonVariants("secondary")}>
-            Explore Properties
+          <Link href="#services" className={buttonVariants("secondary")}>
+            Explore Our Services
           </Link>
           <Link
             href="#contact"

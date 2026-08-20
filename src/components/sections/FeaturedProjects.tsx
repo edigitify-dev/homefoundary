@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 
-import { projects } from "@/config/homepage";
+import { legacyPartners } from "@/config/homepage";
 import { cn } from "@/lib/utils";
 
 export function FeaturedProjects() {
@@ -18,35 +18,35 @@ export function FeaturedProjects() {
   });
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    const index = Math.min(projects.length - 1, Math.floor(latest * projects.length));
+    const index = Math.min(legacyPartners.length - 1, Math.floor(latest * legacyPartners.length));
     setActive((prev) => (prev === index ? prev : index));
   });
 
-  const activeProject = projects[active];
+  const activeProject = legacyPartners[active];
 
   return (
-    <section id="projects" className="bg-cream py-28 lg:py-36">
+    <section id="legacy" className="bg-cream py-28 lg:py-36">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="mb-16 flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="mb-6 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.35em] text-sky-600">
               <span className="h-px w-10 bg-sky-500" />
-              Featured projects
+              Our legacy
             </p>
             <h2 className="max-w-xl font-display text-4xl font-medium text-ink sm:text-5xl">
-              Landmark developments, shaped from the ground up.
+              Two decades shaped by three legacy organizations.
             </h2>
           </div>
           <p className="font-display text-lg text-ink">
             0{active + 1}
-            <span className="text-ink-soft/40"> / 0{projects.length}</span>
+            <span className="text-ink-soft/40"> / 0{legacyPartners.length}</span>
           </p>
         </div>
 
         <div ref={containerRef} className="relative lg:h-[240vh]">
           <div className="grid grid-cols-1 gap-14 lg:sticky lg:top-28 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16">
             <ul className="border-t border-ink/10">
-              {projects.map((project, index) => {
+              {legacyPartners.map((project, index) => {
                 const isActive = index === active;
                 return (
                   <li key={project.id} className="border-b border-ink/10">
@@ -104,7 +104,7 @@ export function FeaturedProjects() {
                                   href="#contact"
                                   className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-ink transition-colors hover:text-sky-600"
                                 >
-                                  Enquire
+                                  Get In Touch
                                   <span aria-hidden>&rarr;</span>
                                 </Link>
                               </span>

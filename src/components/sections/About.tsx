@@ -5,8 +5,8 @@ import Image from "next/image";
 import { useRef } from "react";
 
 const paragraphs = [
-  "For eighteen years, The Address has represented a single idea: that a home is never just square footage — it's the setting for the life you're building.",
-  "We work with a deliberately small number of clients each year, which means every search, negotiation, and closing gets our full attention, start to finish.",
+  "The Address is a trusted real estate and construction company with over two decades of industry experience. With a strong foundation in South Delhi's dynamic property market, we provide comprehensive solutions across real estate development, construction management, financial planning, project execution, and advisory services.",
+  "Our experience has been shaped through associations with reputed organizations such as Salcon (a venture of Saluja Construction), Earthz Urban Spaces, and Indus Homes — giving us a deep understanding of procurement, finance, construction activities, residential development, and the evolving needs of the South Delhi real estate market.",
 ];
 
 const lineVariants = {
@@ -32,7 +32,7 @@ export function About() {
             <motion.div style={{ scale: imageScale }} className="absolute inset-0">
               <Image
                 src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1400&q=80"
-                alt="Principal broker of The Address reviewing plans"
+                alt="The Address team reviewing a construction project"
                 fill
                 sizes="(min-width: 1024px) 40vw, 90vw"
                 className="object-cover"
@@ -48,7 +48,7 @@ export function About() {
             transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 mt-[-3.5rem] ml-6 w-fit rounded-2xl border border-ink/10 bg-cream px-6 py-5 shadow-[0_20px_60px_-25px_rgba(28,33,38,0.35)] sm:ml-10"
           >
-            <p className="font-display text-3xl text-ink">18+</p>
+            <p className="font-display text-3xl text-ink">20+</p>
             <p className="mt-1 max-w-[14rem] text-xs uppercase tracking-[0.2em] text-ink-soft">
               Years of trusted guidance
             </p>
@@ -68,9 +68,9 @@ export function About() {
           </motion.p>
 
           <h2 className="max-w-lg font-display text-4xl font-medium leading-tight text-ink sm:text-5xl">
-            A quieter kind
+            A one-stop solution
             <br />
-            of real estate.
+            for real estate & construction.
           </h2>
 
           <motion.div
@@ -102,12 +102,12 @@ export function About() {
             className="mt-10 flex gap-10"
           >
             <div>
-              <p className="font-display text-2xl text-ink">640+</p>
-              <p className="mt-1 text-xs uppercase tracking-[0.2em] text-ink-soft">Homes placed</p>
+              <p className="font-display text-2xl text-ink">3</p>
+              <p className="mt-1 text-xs uppercase tracking-[0.2em] text-ink-soft">Legacy associations</p>
             </div>
             <div>
               <p className="font-display text-2xl text-ink">4</p>
-              <p className="mt-1 text-xs uppercase tracking-[0.2em] text-ink-soft">Active developments</p>
+              <p className="mt-1 text-xs uppercase tracking-[0.2em] text-ink-soft">Core services</p>
             </div>
           </motion.div>
         </div>
