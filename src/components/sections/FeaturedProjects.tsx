@@ -16,25 +16,29 @@ export function FeaturedProjects() {
         />
       </div>
       <div className="site-shell">
-        <div data-reveal="copy" className="grid gap-5 lg:grid-cols-[1.35fr_0.65fr] lg:items-end lg:gap-12">
+        <div data-reveal="copy" className="grid items-end gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.5fr)] lg:gap-12">
           <div>
             <p className="section-label text-ink-soft">Our legacy</p>
-            <h2 id="legacy-title" className="section-title mt-5 max-w-3xl"><RevealText text="Experience behind the work." /></h2>
+            <h2 id="legacy-title" className="home-heading mt-5 max-w-4xl [text-wrap:initial]">
+              <RevealText text="Experience" />{" "}
+              <span className="block italic text-espresso"><RevealText text="behind the work." start={1} /></span>
+            </h2>
           </div>
-          <p data-reveal-detail="" className="max-w-md text-sm leading-[1.85] text-ink-soft sm:text-base">
+          <p data-reveal-detail="" className="max-w-sm pb-1 text-sm leading-[1.85] text-ink-soft sm:text-base">
             Three associations helped shape our approach to development, construction and property advisory.
           </p>
         </div>
 
-        <ul className="mt-9 grid divide-y divide-line border-y border-line md:grid-cols-3 md:divide-x md:divide-y-0 lg:mt-13">
+        <ul className="mt-8 grid gap-3 sm:mt-12 md:grid-cols-3 lg:gap-5">
           {legacyPartners.map((partner, index) => (
-            <li key={partner.id} data-reveal="card" data-reveal-delay={index || undefined} className="flex min-w-0 flex-col py-6 md:px-5 md:first:pl-0 md:last:pr-0 lg:px-8 lg:py-8">
+            <li key={partner.id} data-reveal="card" data-reveal-delay={index || undefined} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-line bg-ivory/90 p-5 sm:p-6 lg:p-8">
               <div data-reveal-layer="" className="flex grow flex-col">
-                <p className="text-xs font-semibold uppercase tracking-wider text-ink-soft">{partner.category}</p>
-                <h3 className="mt-2.5 font-display text-3xl leading-tight tracking-tight lg:text-4xl">{partner.name}</h3>
-                <p className="mt-3 max-w-md grow text-sm leading-[1.75] text-ink-soft">{partner.description}</p>
-                <p className="mt-5 border-t border-line pt-4 text-sm text-ink-soft">
-                  <strong className="font-semibold text-ink">{partner.stat}</strong> · {partner.statLabel}
+                <p className="section-label text-ink-soft">{partner.category}</p>
+                <h3 className="mt-3 font-display text-[clamp(1.8rem,2.8vw,3.05rem)] leading-[1.03] tracking-tight">{partner.name}</h3>
+                <p className="mt-4 max-w-md grow text-sm leading-[1.75] text-ink-soft">{partner.description}</p>
+                <p className="mt-6 flex flex-wrap items-baseline gap-x-2 border-t border-line pt-4 text-sm text-ink-soft">
+                  <strong className="font-display text-xl font-normal text-espresso">{partner.stat}</strong>
+                  <span>{partner.statLabel}</span>
                 </p>
               </div>
             </li>

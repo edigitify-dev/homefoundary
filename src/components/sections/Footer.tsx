@@ -19,7 +19,7 @@ export function Footer() {
           </div>
 
           <nav data-reveal-detail="" aria-label="Footer navigation">
-            <p className="text-xs font-semibold tracking-widest uppercase text-ivory/80">Explore</p>
+            <p className="text-xs font-medium tracking-widest uppercase text-ivory/80">Explore</p>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-ivory/80">
               {mainNav.map(({ title, href }) => (
                 <li key={href}><Link href={href} className={footerLink}>{title}</Link></li>
@@ -28,7 +28,7 @@ export function Footer() {
           </nav>
 
           <div>
-            <p className="text-xs font-semibold tracking-widest uppercase text-ivory/80">Get in touch</p>
+            <p className="text-xs font-medium tracking-widest uppercase text-ivory/80">Get in touch</p>
             <address className="mt-4 space-y-2.5 text-sm text-ivory/80 not-italic">
               <a href={`mailto:${siteConfig.email}`} className={`block break-all ${footerLink}`}>{siteConfig.email}</a>
               <a href={siteConfig.phoneHref} className={`block ${footerLink}`}>{siteConfig.phone}</a>

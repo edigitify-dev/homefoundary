@@ -97,7 +97,7 @@ export function Header() {
               href={href}
               aria-current={href === pathname ? "page" : undefined}
               onClick={() => setOpen(false)}
-              className="block border-b border-line py-3.5 font-display text-2xl font-bold decoration-bronze underline-offset-8 aria-[current=page]:underline"
+              className="block border-b border-line py-3.5 font-display text-2xl font-normal decoration-bronze underline-offset-8 aria-[current=page]:underline"
             >
               {title}
             </Link>

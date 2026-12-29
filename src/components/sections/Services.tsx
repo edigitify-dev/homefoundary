@@ -49,23 +49,28 @@ export function Services() {
   }
 
   return (
-    <section id="services" aria-labelledby="services-title" className="section-space border-y border-line bg-surface/60">
-      <div className="site-shell grid items-start gap-7 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12 xl:gap-[6%]">
-        <div>
-          <div data-reveal="copy">
-            <p className="section-label text-ink-soft">Our services</p>
-            <h2 id="services-title" className="section-title mt-5 max-w-xl"><RevealText text="From the first plot to the final detail." /></h2>
-            <p data-reveal-detail="" className="mt-5 max-w-sm text-sm leading-[1.85] text-ink-soft sm:text-base">
-              Explore the ways we can help, whether you&apos;re buying, partnering or ready to build.
-            </p>
+    <section id="services" aria-labelledby="services-title" className="section-space mx-2.5 overflow-hidden rounded-lg bg-espresso text-ivory sm:mx-4">
+      <div className="site-shell">
+        <div data-reveal="copy" className="grid items-end gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.42fr)] lg:gap-12">
+          <div>
+            <p className="section-label text-ivory/80">Our services</p>
+            <h2 id="services-title" className="home-heading mt-5 [text-wrap:initial]">
+              <span className="block"><RevealText text="From the first plot" /></span>{" "}
+              <span className="block italic text-surface"><RevealText text="to the final detail." start={4} /></span>
+            </h2>
           </div>
+          <p data-reveal-detail="" className="max-w-sm pb-1 text-sm leading-[1.85] text-ivory/85 sm:text-base">
+            Explore the ways we can help, whether you&apos;re buying, partnering or ready to build.
+          </p>
+        </div>
 
+        <div className="mt-8 grid gap-6 sm:mt-12 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:items-center lg:gap-10">
           <div
             role="tablist"
             aria-label="Explore our services"
             aria-orientation="vertical"
             onKeyDown={handleTabKeys}
-            className="mt-7 grid divide-y divide-line border-y border-line sm:mt-9"
+            className="grid gap-1 rounded-lg border border-ivory/20 bg-ivory/5 p-1.5 sm:p-2"
           >
             {services.map((service, index) => (
               <button
@@ -79,57 +84,56 @@ export function Services() {
                 onClick={() => setActive(index)}
                 data-reveal="card"
                 data-reveal-delay={index || undefined}
-                className="group relative grid min-h-[3.75rem] grid-cols-[1.35rem_minmax(0,1fr)_auto] items-center gap-2.5 border-l-2 border-transparent px-3 py-3 text-left text-ink-soft transition-colors hover:bg-ivory/55 aria-selected:border-bronze aria-selected:bg-ivory aria-selected:text-ink sm:gap-4 sm:px-4"
+                className="group grid min-h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-md border border-transparent px-3.5 py-3 text-left text-sm leading-snug font-medium text-ivory/85 transition-colors hover:bg-ivory/8 hover:text-ivory aria-selected:border-ivory/20 aria-selected:bg-ivory/12 aria-selected:text-ivory sm:min-h-16 sm:px-4 sm:text-base"
               >
-                <span data-reveal-layer="" aria-hidden="true" className="text-[0.65rem] font-semibold tracking-widest tabular-nums">{String(index + 1).padStart(2, "0")}</span>
-                <span data-reveal-layer="" className="font-display text-xl leading-[1.16] font-bold sm:text-2xl">{service.title}</span>
-                <ArrowIcon className="size-4 shrink-0 transition-transform group-aria-selected:-rotate-45 motion-reduce:transition-none sm:size-5" />
+                <span data-reveal-layer="">{service.title}</span>
+                <ArrowIcon className="size-4 shrink-0 opacity-55 group-hover:opacity-100 group-aria-selected:-rotate-45 group-aria-selected:opacity-100 motion-safe:transition-[transform,opacity]" />
               </button>
             ))}
           </div>
-        </div>
-
-        <div data-reveal="media" data-reveal-delay="" className="border border-line bg-ivory p-1.5 sm:p-2">
-          <div className="grid overflow-hidden bg-ivory">
-            {services.map((service, index) => (
-              <article
-                key={service.id}
-                id={service.id}
-                role="tabpanel"
-                aria-labelledby={`service-tab-${service.id}`}
-                aria-hidden={active !== index}
-                inert={active !== index}
-                tabIndex={active === index ? 0 : -1}
-                data-active={active === index}
-                className="exchange-panel flex min-w-0 flex-col bg-ivory focus-visible:outline-offset-[-3px]"
-              >
-                <div data-panel-image="" className="relative aspect-[3/2] overflow-hidden bg-surface sm:aspect-[16/9]">
-                  <Image
-                    src={service.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1360px) 740px, (min-width: 1024px) 58vw, 93vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="relative flex grow flex-col items-start gap-3 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
-                  <div data-panel-copy="" className="grid gap-3">
-                    <h3 className="font-display text-[clamp(1.8rem,3vw,3rem)] leading-[1.08] tracking-tight">{service.title}</h3>
-                    <p className="max-w-[55ch] text-sm leading-[1.7] text-ink-soft">{service.description}</p>
-                    <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-ink-soft">
-                      {service.points.map((point) => (
-                        <li key={point} className="flex items-center gap-2 before:size-1 before:shrink-0 before:bg-bronze">{point}</li>
-                      ))}
+          <div data-reveal="media" data-reveal-delay="">
+            <div className="grid overflow-hidden rounded-lg bg-ink">
+              {services.map((service, index) => (
+                <article
+                  key={service.id}
+                  id={service.id}
+                  role="tabpanel"
+                  aria-labelledby={`service-tab-${service.id}`}
+                  aria-hidden={active !== index}
+                  inert={active !== index}
+                  tabIndex={active === index ? 0 : -1}
+                  data-active={active === index}
+                  className="exchange-panel isolate flex min-h-[25rem] min-w-0 flex-col justify-end overflow-hidden bg-ink focus-visible:outline-offset-[-4px] sm:min-h-[29rem] lg:min-h-[33rem]"
+                >
+                  <div data-panel-image="" className="absolute inset-0 -z-20 overflow-hidden">
+                    <Image
+                      src={service.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1440px) 800px, (min-width: 1024px) 60vw, 92vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-black/95 via-black/65 to-transparent" />
+                  <div className="px-5 py-5 sm:px-7 sm:py-7 lg:px-9">
+                    <div data-panel-copy="" className="grid gap-3">
+                      <h3 className="font-display text-[clamp(1.9rem,3.3vw,3.4rem)] leading-[1.08] tracking-tight">{service.title}</h3>
+                      <p className="max-w-[56ch] text-sm leading-[1.7] text-ivory/90">{service.description}</p>
+                      <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-ivory/90">
+                        {service.points.map((point) => (
+                          <li key={point} className="flex items-center gap-2 before:size-1 before:shrink-0 before:bg-surface">{point}</li>
+                        ))}
                     </ul>
                   </div>
-                  <div className="mt-auto w-full border-t border-line pt-3">
-                    <a href="#contact" className="group inline-flex min-h-9 items-center gap-2 text-sm font-semibold decoration-bronze underline-offset-4 hover:underline">
-                      Discuss your project <ArrowIcon className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                  <div className="mt-4 border-t border-ivory/35 pt-2">
+                      <a href="#contact" className="group inline-flex min-h-10 items-center gap-3 text-sm font-medium underline-offset-4 hover:underline">
+                      Discuss your project <ArrowIcon className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
                     </a>
                   </div>
                 </div>
               </article>
             ))}
+            </div>
           </div>
         </div>
       </div>

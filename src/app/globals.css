@@ -32,7 +32,7 @@
   h4,
   h5,
   h6 {
-    @apply font-display font-bold;
+    @apply font-display font-normal;
   }
 }
 
@@ -54,9 +54,16 @@
   text-wrap: balance;
 }
 
+@utility home-heading {
+  font-size: clamp(2.75rem, 5.9vw, 6rem);
+  line-height: 0.97;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+
 @utility section-label {
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -371,6 +378,21 @@
     animation: reveal-card 480ms var(--reveal-ease) 110ms backwards;
   }
 
+  .home-content [data-reveal-state="visible"] .reveal-word > span {
+    animation-name: home-reveal-word;
+    animation-duration: 680ms;
+  }
+
+  .home-content [data-reveal="media"][data-reveal-state="visible"] > [data-reveal-layer],
+  .home-content [data-reveal-state="visible"] [data-active="true"] [data-panel-image] {
+    animation-name: home-reveal-aperture;
+    animation-duration: 820ms;
+  }
+
+  .home-content [data-reveal-state="visible"] [data-reveal-metric] > span {
+    animation: home-reveal-word 660ms var(--reveal-ease) var(--reveal-delay) backwards;
+  }
+
   [data-reveal]:focus-within .reveal-word > span,
   [data-reveal]:focus-within [data-reveal-detail],
   [data-reveal]:focus-within [data-reveal-layer],
@@ -381,6 +403,16 @@
   @keyframes reveal-word {
     from { translate: 0 1.24em; rotate: 3deg; opacity: 0.2; }
     to { translate: 0 0; rotate: 0deg; opacity: 1; }
+  }
+
+  @keyframes home-reveal-word {
+    from { translate: 0 118%; opacity: 0.2; }
+    to { translate: 0 0; opacity: 1; }
+  }
+
+  @keyframes home-reveal-aperture {
+    from { clip-path: inset(0 46% round 0.5rem); }
+    to { clip-path: inset(0 round 0.5rem); }
   }
 
   @keyframes reveal-detail {

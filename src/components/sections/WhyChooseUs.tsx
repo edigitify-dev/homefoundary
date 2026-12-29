@@ -6,16 +6,18 @@ import { features } from "@/config/homepage";
 
 export function WhyChooseUs() {
   return (
-    <section aria-labelledby="approach-title" className="overflow-hidden border-y border-line bg-surface">
-      <div className="site-shell section-space grid gap-8 md:grid-cols-[minmax(0,1.07fr)_minmax(0,0.93fr)] md:items-center lg:gap-16">
-        <div className="relative isolate flex flex-col">
+    <section aria-labelledby="approach-title" className="section-space overflow-hidden border-y border-line bg-surface/75">
+      <div className="site-shell grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-[7%]">
+        <div className="min-w-0">
           <div data-reveal="copy">
             <p className="section-label text-ink-soft">Our approach</p>
-            <h2 id="approach-title" className="section-title mt-5 max-w-xl"><RevealText text="Considered at every stage." /></h2>
+            <h2 id="approach-title" className="home-heading mt-5 max-w-xl [text-wrap:initial]">
+              <RevealText text="Considered" />{" "}
+              <span className="block italic text-espresso"><RevealText text="at every stage." start={1} /></span>
+            </h2>
           </div>
-          <div aria-hidden="true" data-reveal="media" data-reveal-delay="" className="relative mt-5 -ml-4 aspect-[16/9] w-[calc(100%+1rem)] max-w-[38rem] md:mt-6 md:-ml-6 md:w-[calc(100%+1.5rem)]">
-            <div className="absolute inset-x-[8%] bottom-[10%] border-b border-bronze/45" />
-            <div data-reveal-layer="" className="absolute inset-0 overflow-hidden">
+          <div aria-hidden="true" data-reveal="media" data-reveal-delay="" className="relative mt-5 aspect-[2/1] max-w-2xl lg:mt-10">
+            <div data-reveal-layer="" className="absolute inset-0 overflow-hidden rounded-lg bg-linear-to-t from-ivory/60 to-transparent">
               <Image
                 src="/illustrations/courtyard-maquette.webp"
                 alt=""
@@ -27,16 +29,16 @@ export function WhyChooseUs() {
           </div>
         </div>
 
-        <ul className="divide-y divide-espresso/20 border-y border-espresso/20">
+        <ul className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
           {features.map((feature, index) => (
-            <li key={feature.title} data-reveal="card" data-reveal-delay={index || undefined} className="py-5 sm:py-6">
-              <div data-reveal-layer="" className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 sm:gap-x-5">
-                <div className="grid size-9 place-items-center rounded-full border border-bronze/60 sm:size-11">
-                  <Icon name={feature.icon} className="size-6" />
+            <li key={feature.title} data-reveal="card" data-reveal-delay={index || undefined} className="min-w-0 bg-ivory px-5 py-6 sm:px-6 sm:py-7 lg:px-7 lg:py-8">
+              <div data-reveal-layer="" className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 sm:grid-cols-1 sm:gap-y-5">
+                <div className="grid size-10 place-items-center rounded-full border border-bronze/50 text-espresso sm:size-12">
+                  <Icon name={feature.icon} className="size-7" />
                 </div>
                 <div>
-                  <h3 className="font-display text-[1.6rem] leading-tight tracking-tight">{feature.title}</h3>
-                  <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-soft">{feature.description}</p>
+                  <h3 className="font-display text-[clamp(1.45rem,2.15vw,2rem)] leading-[1.06] tracking-tight">{feature.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft sm:mt-3">{feature.description}</p>
                 </div>
               </div>
             </li>

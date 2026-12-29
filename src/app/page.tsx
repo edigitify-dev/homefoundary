@@ -14,14 +14,16 @@ export default function Home() {
     <>
       <ScrollReveal />
       <Hero />
-      <Stats />
-      <About />
-      <Services />
-      <ExploreProperties />
-      <WhyChooseUs />
-      <FeaturedProjects />
-      <Testimonials />
-      <CTA />
+      <div className="home-content">
+        <Stats />
+        <About />
+        <Services />
+        <ExploreProperties />
+        <WhyChooseUs />
+        <FeaturedProjects />
+        <Testimonials />
+        <CTA />
+      </div>
     </>
   );
 }

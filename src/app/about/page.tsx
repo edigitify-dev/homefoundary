@@ -51,7 +51,7 @@ export default function AboutPage() {
             </p>
             <a
               href="#our-story"
-              className="hero-enter group mt-7 inline-flex min-h-11 items-center gap-3 border-b border-bronze text-sm font-semibold [--hero-delay:215ms]"
+              className="hero-enter group mt-7 inline-flex min-h-11 items-center gap-3 border-b border-bronze text-sm font-medium [--hero-delay:215ms]"
             >
               Read our story
               <ArrowIcon className="size-4 rotate-90 motion-safe:transition-transform motion-safe:group-hover:translate-y-1" />
@@ -97,7 +97,7 @@ export default function AboutPage() {
                 At {siteConfig.name}, we bring those disciplines together. Whether an owner is weighing a collaboration, acquiring a plot, or planning a home, we help connect the decisions about land, budget, approvals, and construction.
               </p>
             </div>
-            <Link href="/#legacy" className="group mt-6 inline-flex min-h-11 items-center gap-3 border-b border-bronze text-sm font-semibold">
+            <Link href="/#legacy" className="group mt-6 inline-flex min-h-11 items-center gap-3 border-b border-bronze text-sm font-medium">
               Explore our legacy
               <ArrowIcon className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
             </Link>
@@ -123,7 +123,7 @@ export default function AboutPage() {
             <h2 id="approach-heading" className="section-title">
               <RevealText text="How we work." />
             </h2>
-            <Link href="/#services" className="group inline-flex min-h-11 w-fit items-center gap-3 border-b border-bronze text-sm font-semibold">
+            <Link href="/#services" className="group inline-flex min-h-11 w-fit items-center gap-3 border-b border-bronze text-sm font-medium">
               View our services
               <ArrowIcon className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
             </Link>

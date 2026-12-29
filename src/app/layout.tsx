@@ -14,9 +14,11 @@ const montserrat = Montserrat({
 });
 
 const timeless = localFont({
-  src: "../../public/THE HOME FOUNDRY final files/Timeless-Bold_1 (2).ttf",
+  src: [
+    { path: "./fonts/Timeless.ttf", weight: "400" },
+    { path: "../../public/THE HOME FOUNDRY final files/Timeless-Bold_1 (2).ttf", weight: "700" },
+  ],
   variable: "--font-timeless",
-  weight: "700",
 });
 
 export const metadata: Metadata = {
