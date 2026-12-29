@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 
-const comingSoonDomains = new Set(["homefoundaryy.in", "homefoundaryy.com"]);
+const comingSoonDomains = new Set(["homefoundryy.in", "homefoundryy.com"]);
 
 export function proxy(request: NextRequest) {
   const mode = process.env.COMING_SOON_MODE;

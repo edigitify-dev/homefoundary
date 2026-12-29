@@ -33,7 +33,7 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy on Vercel
 
-Add `homefoundaryy.in` and `homefoundaryy.com` as Production domains on the same Vercel project. Set the DNS records at each domain's DNS provider using the values Vercel shows in Settings → Domains.
+Add `homefoundryy.in` and `homefoundryy.com` as Production domains on the same Vercel project. Set the DNS records at each domain's DNS provider using the values Vercel shows in Settings → Domains.
 
 The custom domains show the Coming Soon page at `/` and redirect other pages to `/`. The Vercel URL serves the full site, with the temporary page available at `/coming-soon`.
 
