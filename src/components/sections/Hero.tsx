@@ -1,47 +1,83 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
+import { HomePreloader } from "@/components/ui/home-preloader";
 import { ArrowIcon } from "@/components/ui/icons";
 
-import heroImage from "../../../public/h.png";
+import heroImage from "../../../public/illustrations/homepage-hero-roofline.webp";
+
+const heroImageSizes = "(min-width: 1024px) calc(100vw - 2rem), 66rem";
 
 export function Hero() {
   return (
-    <section id="top" aria-labelledby="home-title" className="bg-ivory">
-      <div className="site-shell grid gap-9 pt-10 pb-7 sm:pt-14 sm:pb-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-center lg:gap-12 lg:pt-9 xl:gap-16">
-        <div className="relative py-2 lg:py-14">
-          <p className="hero-enter section-label text-ink-soft">South Delhi · Real estate &amp; construction</p>
-          <h1 id="home-title" className="hero-enter mt-5 text-[clamp(3rem,6vw,6rem)] leading-[0.98] tracking-[-0.05em] [--hero-delay:70ms] sm:mt-7">
-            <span className="block">The art of</span>{" "}
-            <span className="block italic">crafting homes.</span>
-          </h1>
-          <div className="hero-enter mt-6 [--hero-delay:140ms] sm:mt-7">
-            <p className="max-w-[29rem] text-sm leading-[1.85] text-ink-soft sm:text-base">
-              Thoughtful guidance for landowners and homeowners, from finding the right plot to delivering the finished home.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
-              <a href="#contact" className={buttonVariants("primary")}>
-                Book a consultation <ArrowIcon className="size-4 shrink-0 -rotate-45" />
-              </a>
-              <a href="#services" className={buttonVariants("outline")}>
-                Explore services
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="relative aspect-[6/5] border border-line p-1.5 sm:aspect-[4/3] sm:p-2 lg:aspect-auto lg:min-h-[min(43rem,75svh)] lg:self-stretch">
-          <div className="absolute inset-1.5 overflow-hidden bg-surface sm:inset-2">
+    <section id="top" aria-labelledby="home-title" className="home-hero bg-ivory px-2.5 pt-2.5 pb-6 sm:px-4 sm:pt-4 sm:pb-8">
+      <HomePreloader />
+      <noscript><span className="home-intro-fallback" hidden /></noscript>
+      <div className="hero-stage relative isolate flex min-h-[max(32rem,calc(100svh-0.625rem))] overflow-hidden rounded-sm bg-ivory text-ivory sm:min-h-[max(32rem,calc(100svh-1rem))] md:rounded-lg">
+        <div
+          className="hero-photo-reveal absolute inset-0 overflow-hidden bg-espresso"
+          style={{ "--hero-photo-ratio": heroImage.width / heroImage.height } as CSSProperties}
+        >
+          <div className="hero-scene">
             <Image
               src={heroImage}
-              alt="Contemporary residence with a limestone facade and timber screens"
+              alt="Architectural concept of a sandstone residence with softly lit interiors at dusk"
               fill
               loading="eager"
               fetchPriority="high"
               placeholder="blur"
-              sizes="(min-width: 1360px) 660px, (min-width: 1024px) 49vw, 92vw"
-              className="hero-image object-cover object-[63%_center]"
+              sizes={heroImageSizes}
+              className="object-cover"
             />
+            <div className="absolute top-[42.75%] left-1/2 -translate-x-1/2 -translate-y-full">
+              <h1 id="home-title" className="hero-headline text-center text-[clamp(2.6rem,7.2vw,8.25rem)] leading-[0.9] tracking-[-0.055em] whitespace-nowrap">
+                <span className="block text-[0.78em]">The art of</span>{" "}
+                <span className="block italic">crafting homes.</span>
+              </h1>
+            </div>
+            <div aria-hidden="true" className="hero-building-mask pointer-events-none absolute inset-0">
+              <Image
+                src={heroImage}
+                alt=""
+                fill
+                loading="eager"
+                placeholder="blur"
+                sizes={heroImageSizes}
+                className="object-cover"
+              />
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-linear-to-t from-black/95 via-black/55 to-transparent md:h-[43%] md:via-black/40"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-linear-to-b from-black/75 via-black/50 via-40% to-transparent"
+          />
+        </div>
+        <div aria-hidden="true" className="hero-intro pointer-events-none absolute inset-0 z-10 hidden items-center gap-x-[0.12em] whitespace-nowrap font-display text-[clamp(1.8rem,5.5vw,5.3rem)] leading-none font-bold tracking-tight text-ink motion-safe:grid">
+          <span className="col-start-1 row-start-1 justify-self-end">Home</span>
+          <span className="col-start-3 row-start-1 justify-self-start">Foundryy</span>
+        </div>
+
+        <div className="site-shell relative flex items-end py-7 sm:py-9 lg:py-10">
+          <div className="hero-copy flex w-full flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="section-label text-ivory/90">South Delhi · Real estate &amp; construction</p>
+              <p className="mt-2 max-w-[27rem] text-sm leading-[1.75] text-ivory/95 sm:text-base">
+                Thoughtful guidance for landowners and homeowners, from finding the right plot to delivering the finished home.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 md:justify-end">
+              <a href="#contact" className={buttonVariants("secondary")}>
+                Book a consultation <ArrowIcon className="size-4 shrink-0 -rotate-45" />
+              </a>
+              <a href="#services" className={buttonVariants("outline", "border-ivory/55 bg-black/20 text-ivory hover:border-ivory hover:bg-ivory/15")}>
+                Explore services
+              </a>
+            </div>
           </div>
         </div>
       </div>
