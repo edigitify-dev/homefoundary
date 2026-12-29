@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { ArrowIcon } from "@/components/ui/icons";
 import { RevealText } from "@/components/ui/reveal-text";
@@ -22,9 +23,9 @@ export function About() {
               Our experience with Salcon, Earthz Urban Spaces and Indus Homes informs how we approach each acquisition, collaboration and build.
             </p>
           </div>
-          <a href="#legacy" className="group mt-7 inline-flex items-center gap-3 border-b border-bronze pb-2 text-sm font-semibold">
-            Explore our legacy <ArrowIcon className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
-          </a>
+          <Link href="/about" className="group mt-7 inline-flex items-center gap-3 border-b border-bronze pb-2 text-sm font-semibold">
+            More about us <ArrowIcon className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+          </Link>
         </div>
         <figure data-reveal="media" data-reveal-delay="" className="relative mr-3 mb-3 md:order-1 md:mr-5 md:mb-5">
           <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 border border-bronze/70 md:translate-x-5 md:translate-y-5" />

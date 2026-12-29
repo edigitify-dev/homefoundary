@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { ArrowIcon } from "@/components/ui/icons";
 import { mainNav, siteConfig, socialLinks } from "@/config/site";
@@ -10,9 +12,9 @@ export function Footer() {
       <div className="site-shell">
         <div data-reveal="copy" className="grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_1fr] lg:gap-12 lg:py-12">
           <div data-reveal-detail="">
-            <a href="#top" aria-label={`${siteConfig.name} home`} className="inline-block">
+            <Link href="/" aria-label={`${siteConfig.name} home`} className="inline-block">
               <BrandLogo className="w-52 max-w-full sm:w-56" />
-            </a>
+            </Link>
             <p className="mt-4 max-w-64 text-sm leading-relaxed text-ivory/80">Real estate and construction in {siteConfig.location}.</p>
           </div>
 
@@ -20,7 +22,7 @@ export function Footer() {
             <p className="text-xs font-semibold tracking-widest uppercase text-ivory/80">Explore</p>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-ivory/80">
               {mainNav.map(({ title, href }) => (
-                <li key={href}><a href={href} className={footerLink}>{title}</a></li>
+                <li key={href}><Link href={href} className={footerLink}>{title}</Link></li>
               ))}
             </ul>
           </nav>

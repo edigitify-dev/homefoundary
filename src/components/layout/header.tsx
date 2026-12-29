@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 
 import { BrandLogo } from "@/components/layout/brand-logo";
@@ -9,6 +10,7 @@ import { ArrowIcon } from "@/components/ui/icons";
 import { mainNav, siteConfig } from "@/config/site";
 
 export function Header() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
 
@@ -29,16 +31,21 @@ export function Header() {
 
         <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex xl:gap-9">
           {mainNav.map(({ title, href }) => (
-            <a key={href} href={href} className="py-2 text-sm font-medium text-ink-soft decoration-bronze underline-offset-8 hover:text-ink hover:underline">
+            <Link
+              key={href}
+              href={href}
+              aria-current={href === pathname ? "page" : undefined}
+              className="py-2 text-sm font-medium text-ink-soft decoration-bronze underline-offset-8 hover:text-ink hover:underline aria-[current=page]:text-ink aria-[current=page]:underline"
+            >
               {title}
-            </a>
+            </Link>
           ))}
         </nav>
 
-        <a href="#contact" className={buttonVariants("outline", "hidden min-h-10 px-4 text-xs lg:inline-flex")}>
+        <Link href="/#contact" className={buttonVariants("outline", "hidden min-h-10 px-4 text-xs lg:inline-flex")}>
           Book a consultation
           <ArrowIcon className="size-4 -rotate-45" />
-        </a>
+        </Link>
 
         <button
           ref={menuButton}
@@ -63,13 +70,19 @@ export function Header() {
       >
         <div className="site-shell max-h-[calc(100svh-4.5rem)] overflow-y-auto py-4">
           {mainNav.map(({ title, href }) => (
-            <a key={href} href={href} onClick={() => setOpen(false)} className="block border-b border-line py-3.5 font-display text-2xl font-bold">
+            <Link
+              key={href}
+              href={href}
+              aria-current={href === pathname ? "page" : undefined}
+              onClick={() => setOpen(false)}
+              className="block border-b border-line py-3.5 font-display text-2xl font-bold decoration-bronze underline-offset-8 aria-[current=page]:underline"
+            >
               {title}
-            </a>
+            </Link>
           ))}
-          <a href="#contact" onClick={() => setOpen(false)} className={buttonVariants("primary", "my-4")}>
+          <Link href="/#contact" onClick={() => setOpen(false)} className={buttonVariants("primary", "my-4")}>
             Book a consultation <ArrowIcon className="size-4 -rotate-45" />
-          </a>
+          </Link>
         </div>
       </nav>
     </header>

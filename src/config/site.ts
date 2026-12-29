@@ -16,11 +16,11 @@ export const siteConfig = {
 export type SiteConfig = typeof siteConfig;
 
 export const mainNav: NavItem[] = [
-  { title: "About", href: "#about" },
-  { title: "Services", href: "#services" },
-  { title: "Solutions", href: "#solutions" },
-  { title: "Legacy", href: "#legacy" },
-  { title: "Contact", href: "#contact" },
+  { title: "About", href: "/about" },
+  { title: "Services", href: "/#services" },
+  { title: "Solutions", href: "/#solutions" },
+  { title: "Legacy", href: "/#legacy" },
+  { title: "Contact", href: "/#contact" },
 ];
 
 export const socialLinks: SocialLink[] = [
