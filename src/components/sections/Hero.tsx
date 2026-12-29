@@ -11,10 +11,10 @@ const heroImageSizes = "(min-width: 1024px) calc(100vw - 2rem), 66rem";
 
 export function Hero() {
   return (
-    <section id="top" aria-labelledby="home-title" className="home-hero bg-ivory px-2.5 pt-2.5 pb-6 sm:px-4 sm:pt-4 sm:pb-8">
+    <section id="top" aria-labelledby="home-title" className="home-hero min-h-svh bg-ivory p-2.5 sm:p-4">
       <HomePreloader />
       <noscript><span className="home-intro-fallback" hidden /></noscript>
-      <div className="hero-stage relative isolate flex min-h-[max(32rem,calc(100svh-0.625rem))] overflow-hidden rounded-sm bg-ivory text-ivory sm:min-h-[max(32rem,calc(100svh-1rem))] md:rounded-lg">
+      <div className="hero-stage relative isolate flex min-h-[max(30rem,calc(100svh-1.25rem))] overflow-hidden rounded-sm bg-ivory text-ivory sm:min-h-[max(30rem,calc(100svh-2rem))] md:rounded-lg lg:min-h-[max(30rem,calc(100svh-3.25rem))]">
         <div
           className="hero-photo-reveal absolute inset-0 overflow-hidden bg-espresso"
           style={{ "--hero-photo-ratio": heroImage.width / heroImage.height } as CSSProperties}
