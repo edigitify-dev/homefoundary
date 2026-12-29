@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import localFont from "next/font/local";
 
-import { Footer } from "@/components/sections/Footer";
-import { Header } from "@/components/layout/header";
 import { siteConfig } from "@/config/site";
 
 import "./globals.css";
@@ -34,12 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${montserrat.variable} ${timeless.variable} h-full antialiased`}
     >
       <body className="font-sans flex min-h-full flex-col bg-ivory text-ink">
-        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-ivory focus:p-3">
-          Skip to content
-        </a>
-        <Header />
-        <main id="main-content" className="flex-1">{children}</main>
-        <Footer />
+        {children}
       </body>
     </html>
   );

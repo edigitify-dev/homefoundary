@@ -33,6 +33,12 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy on Vercel
 
+Add `homefoundaryy.in` and `homefoundaryy.com` as Production domains on the same Vercel project. Set the DNS records at each domain's DNS provider using the values Vercel shows in Settings → Domains.
+
+The custom domains show the Coming Soon page at `/` and redirect other pages to `/`. The Vercel URL serves the full site, with the temporary page available at `/coming-soon`.
+
+Set `COMING_SOON_MODE=false` in Production and redeploy to launch the full site on the custom domains. Set `COMING_SOON_MODE=true` when running `npm run dev` to test the Coming Soon routing on localhost.
+
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
