@@ -11,7 +11,16 @@ export function ExploreProperties() {
   const [active, setActive] = useState(integratedServices[0].id);
 
   return (
-    <section id="solutions" aria-labelledby="solutions-title" className="section-space bg-ivory">
+    <section id="solutions" aria-labelledby="solutions-title" className="section-space relative isolate bg-ivory">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[32rem] lg:h-full">
+        <Image
+          src="/illustrations/integrated-solutions-background.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-[60%_top] opacity-45 [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_72%,transparent)] lg:object-right-top lg:opacity-70"
+        />
+      </div>
       <div className="site-shell grid gap-9 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-end lg:gap-16">
         <div data-reveal="copy">
           <p className="section-label text-ink-soft">Integrated solutions</p>

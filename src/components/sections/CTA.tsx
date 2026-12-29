@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -24,7 +25,16 @@ export function CTA() {
   const emailHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="overflow-hidden bg-espresso text-ivory">
+    <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-hidden bg-espresso text-ivory">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <Image
+          src="/illustrations/contact-background.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-[right_28%] opacity-40 [mask-image:linear-gradient(to_bottom,black_42%,transparent)]"
+        />
+      </div>
       <div className="site-shell grid items-center gap-4 py-6 sm:gap-5 sm:py-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
         <div data-reveal="copy">
           <h2 id="contact-title" className="text-[clamp(2rem,3.7vw,3.5rem)] leading-none tracking-tight"><RevealText text="Start your project." /></h2>

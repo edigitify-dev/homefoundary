@@ -1,9 +1,20 @@
+import Image from "next/image";
+
 import { RevealText } from "@/components/ui/reveal-text";
 import { legacyPartners } from "@/config/homepage";
 
 export function FeaturedProjects() {
   return (
-    <section id="legacy" aria-labelledby="legacy-title" className="section-space bg-ivory">
+    <section id="legacy" aria-labelledby="legacy-title" className="section-space relative isolate bg-ivory">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-80 md:h-3/4">
+        <Image
+          src="/illustrations/legacy-background.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-right-top opacity-35 [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_52%,transparent)] md:opacity-40"
+        />
+      </div>
       <div className="site-shell">
         <div data-reveal="copy" className="grid gap-5 lg:grid-cols-[1.35fr_0.65fr] lg:items-end lg:gap-12">
           <div>
