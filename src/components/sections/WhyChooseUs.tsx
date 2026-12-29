@@ -1,89 +1,47 @@
-"use client";
-
-import { motion } from "motion/react";
 import Image from "next/image";
 
 import { Icon } from "@/components/ui/icons";
+import { RevealText } from "@/components/ui/reveal-text";
 import { features } from "@/config/homepage";
-import type { FeatureItem } from "@/types";
-
-function FeatureRow({ feature, index }: { feature: FeatureItem; index: number }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: 24 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.7, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative flex items-start gap-5 px-2 py-8 transition-colors duration-500 sm:gap-7 sm:px-4"
-    >
-      <span className="font-display text-2xl text-cream/25 transition-colors duration-500 group-hover:text-sky-300 sm:text-3xl">
-        0{index + 1}
-      </span>
-
-      <div className="flex flex-1 flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cream/5 text-sky-300 ring-1 ring-cream/10 transition-colors duration-500 group-hover:bg-sky-400 group-hover:text-ink">
-          <Icon name={feature.icon} className="h-6 w-6" />
-        </div>
-        <div>
-          <h3 className="font-display text-xl font-medium text-cream sm:text-2xl">
-            {feature.title}
-          </h3>
-          <p className="mt-2 max-w-md text-sm leading-relaxed text-cream/55">
-            {feature.description}
-          </p>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
 
 export function WhyChooseUs() {
   return (
-    <section className="bg-cream py-28 lg:py-36">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="mx-auto mb-16 max-w-xl text-center">
-          <p className="mb-6 flex items-center justify-center gap-3 text-xs font-medium uppercase tracking-[0.35em] text-sky-600">
-            <span className="h-px w-10 bg-sky-500" />
-            Why choose us
-            <span className="h-px w-10 bg-sky-500" />
-          </p>
-          <h2 className="font-display text-4xl font-medium text-ink sm:text-5xl">
-            Your trusted partner, one roof at a time.
-          </h2>
-        </div>
-
-        <div className="overflow-hidden rounded-[2.5rem] bg-ink">
-          <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr]">
-            <motion.div
-              initial={{ opacity: 0, scale: 1.05 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-              className="relative h-72 sm:h-96 lg:h-auto"
-            >
+    <section aria-labelledby="approach-title" className="overflow-hidden border-y border-line bg-surface">
+      <div className="site-shell section-space grid gap-8 md:grid-cols-[minmax(0,1.07fr)_minmax(0,0.93fr)] md:items-center lg:gap-16">
+        <div className="relative isolate flex flex-col">
+          <div data-reveal="copy">
+            <p className="section-label text-ink-soft">Our approach</p>
+            <h2 id="approach-title" className="section-title mt-5 max-w-xl"><RevealText text="Considered at every stage." /></h2>
+          </div>
+          <div aria-hidden="true" data-reveal="media" data-reveal-delay="" className="relative mt-5 -ml-4 aspect-[16/9] w-[calc(100%+1rem)] max-w-[38rem] md:mt-6 md:-ml-6 md:w-[calc(100%+1.5rem)]">
+            <div className="absolute inset-x-[8%] bottom-[10%] border-b border-bronze/45" />
+            <div data-reveal-layer="" className="absolute inset-0 overflow-hidden">
               <Image
-                src="/2.jpeg"
-                alt="A South Delhi development represented by The Address"
+                src="/illustrations/courtyard-maquette.webp"
+                alt=""
                 fill
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
+                sizes="(min-width: 1024px) 49vw, (min-width: 768px) 54vw, 95vw"
+                className="object-contain"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-ink/10 lg:to-ink" />
-
-              <blockquote className="absolute inset-x-8 bottom-8 lg:inset-x-10 lg:bottom-10">
-                <p className="font-display text-2xl italic leading-snug text-cream sm:text-3xl">
-                  &ldquo;A one-stop shop for every real estate & construction need.&rdquo;
-                </p>
-              </blockquote>
-            </motion.div>
-
-            <div className="divide-y divide-cream/10 px-4 sm:px-8 lg:px-4">
-              {features.map((feature, index) => (
-                <FeatureRow key={feature.title} feature={feature} index={index} />
-              ))}
             </div>
           </div>
         </div>
+
+        <ul className="divide-y divide-espresso/20 border-y border-espresso/20">
+          {features.map((feature, index) => (
+            <li key={feature.title} data-reveal="card" data-reveal-delay={index || undefined} className="py-5 sm:py-6">
+              <div data-reveal-layer="" className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 sm:gap-x-5">
+                <div className="grid size-9 place-items-center rounded-full border border-bronze/60 sm:size-11">
+                  <Icon name={feature.icon} className="size-6" />
+                </div>
+                <div>
+                  <h3 className="font-display text-[1.6rem] leading-tight tracking-tight">{feature.title}</h3>
+                  <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-soft">{feature.description}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

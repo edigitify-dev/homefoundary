@@ -42,5 +42,13 @@ export function Icon({
   className?: string;
 }) {
   const Component = icons[name];
-  return <Component stroke="currentColor" className={className} />;
+  return <Component aria-hidden="true" stroke="currentColor" className={className} />;
+}
+
+export function ArrowIcon({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className={className}>
+      <path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
 }

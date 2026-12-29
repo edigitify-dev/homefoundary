@@ -1,57 +1,19 @@
-"use client";
-
-import { motion, useInView } from "motion/react";
-import { useRef } from "react";
-
 import { stats } from "@/config/homepage";
-import { useCountUp } from "@/hooks/use-count-up";
-import type { StatItem } from "@/types";
-
-function StatCounter({ stat, index }: { stat: StatItem; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-  const value = useCountUp(stat.value, inView, 1600 + index * 200);
-  const isDecimal = !Number.isInteger(stat.value);
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 30 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.7, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-      className="relative flex-1 px-8 py-10 text-center first:pl-0 last:pr-0 sm:text-left"
-    >
-      <p className="font-display text-5xl font-medium text-cream sm:text-6xl">
-        {stat.prefix}
-        {isDecimal ? value.toFixed(1) : Math.round(value)}
-        {stat.suffix}
-      </p>
-      <p className="mx-auto mt-3 max-w-[12rem] text-sm leading-snug text-cream/60 sm:mx-0">
-        {stat.label}
-      </p>
-    </motion.div>
-  );
-}
 
 export function Stats() {
   return (
-    <section className="relative overflow-hidden bg-ink py-24 lg:py-32">
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="mb-16 max-w-lg">
-          <p className="mb-6 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.35em] text-sky-300">
-            <span className="h-px w-10 bg-sky-300/70" />
-            By the numbers
-          </p>
-          <h2 className="font-display text-4xl font-medium text-cream sm:text-5xl">
-            Results our clients feel, not just read about.
-          </h2>
-        </div>
-
-        <div className="flex flex-col divide-y divide-cream/10 sm:flex-row sm:divide-x sm:divide-y-0">
-          {stats.map((stat, index) => (
-            <StatCounter key={stat.label} stat={stat} index={index} />
+    <section aria-label="Home Foundryy in numbers" className="bg-ivory">
+      <div className="site-shell">
+        <dl className="grid grid-cols-2 gap-x-5 border-y border-line md:grid-cols-4 md:gap-x-0">
+          {stats.map(({ label, value, prefix, suffix }, index) => (
+            <div key={label} data-reveal="card" data-reveal-delay={index || undefined} className="grid content-start gap-2 border-line py-5 nth-[n+3]:border-t sm:gap-3 sm:py-7 md:border-r md:px-6 md:first:pl-0 md:last:border-r-0 md:nth-[n+3]:border-t-0 lg:px-8">
+              <dt data-reveal-detail="" className="row-start-2 max-w-48 text-xs leading-relaxed text-ink-soft sm:text-sm">{label}</dt>
+              <dd data-reveal-layer="" className="row-start-1 font-display text-[clamp(2.2rem,4vw,3.6rem)] font-bold leading-none tracking-tight">
+                {prefix}{value.toLocaleString("en-IN")}{suffix}
+              </dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

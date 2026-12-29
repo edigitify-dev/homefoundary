@@ -1,121 +1,77 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
+import { BrandLogo } from "@/components/layout/brand-logo";
 import { buttonVariants } from "@/components/ui/button";
+import { ArrowIcon } from "@/components/ui/icons";
 import { mainNav, siteConfig } from "@/config/site";
-import { cn } from "@/lib/utils";
 
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const { scrollY } = useScroll();
-
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setScrolled(latest > 64);
-  });
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   return (
     <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
-        scrolled
-          ? "bg-sky-900/95 backdrop-blur-md shadow-sm border-b border-transparent"
-          : "border-b border-transparent bg-transparent",
-      )}
+      className="sticky top-0 z-50 border-b border-line bg-ivory/95 backdrop-blur-md"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
-        <Link href="/" className="relative z-10 flex items-center gap-2">
-          <Image
-            src="/logo.png"
-            alt={siteConfig.name}
-            width={132}
-            height={80}
-            priority
-            className={cn(
-              "h-12 w-auto object-contain sm:h-14 transition-all duration-300",
-              !scrolled && "brightness-0 invert"
-            )}
-          />
+      <div className="site-shell flex h-[4.5rem] items-center justify-between gap-5 lg:h-20">
+        <Link href="/" aria-label={`${siteConfig.name} home`} onClick={() => setOpen(false)}>
+          <BrandLogo className="w-44 sm:w-[12rem] lg:w-[13rem]" />
         </Link>
 
-        <nav className="hidden items-center gap-10 lg:flex">
-          {mainNav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium tracking-wide transition-colors text-cream/90 hover:text-white"
-            >
-              {item.title}
-            </Link>
+        <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex xl:gap-9">
+          {mainNav.map(({ title, href }) => (
+            <a key={href} href={href} className="py-2 text-sm font-medium text-ink-soft decoration-bronze underline-offset-8 hover:text-ink hover:underline">
+              {title}
+            </a>
           ))}
         </nav>
 
-        <Link
-          href="#contact"
-          className={cn(
-            "hidden lg:inline-flex",
-            buttonVariants(scrolled ? "primary" : "secondary", "h-11 px-6 text-xs"),
-          )}
-        >
-          Book a Consultation
-        </Link>
+        <a href="#contact" className={buttonVariants("outline", "hidden min-h-10 px-4 text-xs lg:inline-flex")}>
+          Book a consultation
+          <ArrowIcon className="size-4 -rotate-45" />
+        </a>
 
         <button
+          ref={menuButton}
           type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-          className="relative z-10 flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((current) => !current)}
+          className="relative grid size-11 shrink-0 place-content-center border border-line lg:hidden"
         >
-          <motion.span
-            animate={open ? { rotate: 45, y: 5 } : { rotate: 0, y: 0 }}
-            className="h-px w-6 bg-cream"
-          />
-          <motion.span
-            animate={open ? { opacity: 0 } : { opacity: 1 }}
-            className="h-px w-6 bg-cream"
-          />
-          <motion.span
-            animate={open ? { rotate: -45, y: -5 } : { rotate: 0, y: 0 }}
-            className="h-px w-6 bg-cream"
-          />
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-5">
+            <path d={open ? "m6 6 12 12M18 6 6 18" : "M3 9h18M3 15h18"} stroke="currentColor" strokeWidth="1.4" />
+          </svg>
         </button>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.4, ease: [0.65, 0, 0.35, 1] }}
-            className="overflow-hidden bg-cream lg:hidden"
-          >
-            <nav className="flex flex-col gap-1 px-6 pb-8 pt-2">
-              {mainNav.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="border-b border-ink/10 py-4 text-lg font-medium text-ink"
-                >
-                  {item.title}
-                </Link>
-              ))}
-              <Link
-                href="#contact"
-                onClick={() => setOpen(false)}
-                className={cn("mt-6 w-full", buttonVariants("primary"))}
-              >
-                Book a Consultation
-              </Link>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <nav
+        id="mobile-navigation"
+        aria-label="Mobile navigation"
+        hidden={!open}
+        className="absolute inset-x-0 top-full border-y border-line bg-ivory lg:hidden"
+      >
+        <div className="site-shell max-h-[calc(100svh-4.5rem)] overflow-y-auto py-4">
+          {mainNav.map(({ title, href }) => (
+            <a key={href} href={href} onClick={() => setOpen(false)} className="block border-b border-line py-3.5 font-display text-2xl font-bold">
+              {title}
+            </a>
+          ))}
+          <a href="#contact" onClick={() => setOpen(false)} className={buttonVariants("primary", "my-4")}>
+            Book a consultation <ArrowIcon className="size-4 -rotate-45" />
+          </a>
+        </div>
+      </nav>
     </header>
   );
 }

@@ -1,133 +1,50 @@
-"use client";
-
-import { motion, useScroll, useTransform } from "motion/react";
-import Link from "next/link";
-import { useRef } from "react";
+import Image from "next/image";
 
 import { buttonVariants } from "@/components/ui/button";
-import { siteConfig } from "@/config/site";
+import { ArrowIcon } from "@/components/ui/icons";
 
-const headlineLines = ["Real Estate & Construction,", "Done Right"];
-
-const wordVariants = {
-  hidden: { y: "110%" },
-  visible: (i: number) => ({
-    y: "0%",
-    transition: { duration: 1, delay: 0.5 + i * 0.09, ease: [0.16, 1, 0.3, 1] as const },
-  }),
-};
+import heroImage from "../../../public/h.png";
 
 export function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.08, 1.28]);
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, 140]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-
   return (
-    <section
-      ref={sectionRef}
-      id="top"
-      className="relative flex h-[100svh] min-h-[640px] w-full items-center overflow-hidden bg-ink"
-    >
-      <motion.div
-        style={{ y: bgY, scale: bgScale }}
-        className="absolute inset-0"
-      >
-        <div
-          className="h-full w-full bg-cover bg-center"
-          style={{
-            backgroundImage: "url(/h.png)",
-          }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/30" />
-        <div className="absolute inset-0 bg-gradient-to-r from-sky-900/40 via-transparent to-transparent" />
-      </motion.div>
+    <section id="top" aria-labelledby="home-title" className="bg-ivory">
+      <div className="site-shell grid gap-9 pt-10 pb-7 sm:pt-14 sm:pb-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-center lg:gap-12 lg:pt-9 xl:gap-16">
+        <div className="relative py-2 lg:py-14">
+          <p className="hero-enter section-label text-ink-soft">South Delhi · Real estate &amp; construction</p>
+          <h1 id="home-title" className="hero-enter mt-5 text-[clamp(3rem,6vw,6rem)] leading-[0.98] tracking-[-0.05em] [--hero-delay:70ms] sm:mt-7">
+            <span className="block">The art of</span>{" "}
+            <span className="block italic">crafting homes.</span>
+          </h1>
+          <div className="hero-enter mt-6 [--hero-delay:140ms] sm:mt-7">
+            <p className="max-w-[29rem] text-sm leading-[1.85] text-ink-soft sm:text-base">
+              Thoughtful guidance for landowners and homeowners, from finding the right plot to delivering the finished home.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <a href="#contact" className={buttonVariants("primary")}>
+                Book a consultation <ArrowIcon className="size-4 shrink-0 -rotate-45" />
+              </a>
+              <a href="#services" className={buttonVariants("outline")}>
+                Explore services
+              </a>
+            </div>
+          </div>
+        </div>
 
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute right-[6vw] top-[10vh] hidden h-40 w-40 rounded-full bg-sky-400/25 blur-3xl animate-float md:block"
-      />
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute bottom-[8vh] left-[8vw] hidden h-52 w-52 rounded-full bg-sand-400/20 blur-3xl animate-float-slow md:block"
-      />
-
-      <motion.div
-        style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-10 w-full px-6 pt-20 lg:px-10"
-      >
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-6 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.35em] text-sky-200"
-        >
-          <span className="h-px w-10 bg-sky-300/70" />
-          20+ Years in South Delhi Real Estate
-        </motion.p>
-
-        <h1 className="max-w-6xl font-display text-[7.5vw] font-medium leading-[1.05] text-cream sm:text-[5.2vw] lg:text-[3.6vw]">
-          {(() => {
-            let wordIndex = 0;
-            return headlineLines.map((line) => (
-              <span key={line} className="block">
-                {line.split(" ").map((word) => {
-                  const i = wordIndex++;
-                  return (
-                    <span
-                      key={word}
-                      className="-mb-[0.18em] mr-[0.28em] inline-block overflow-hidden pb-[0.18em] align-top"
-                    >
-                      <motion.span
-                        custom={i}
-                        initial="hidden"
-                        animate="visible"
-                        variants={wordVariants}
-                        className="inline-block"
-                      >
-                        {word}
-                      </motion.span>
-                    </span>
-                  );
-                })}
-              </span>
-            ));
-          })()}
-        </h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.3, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-8 max-w-xl text-sm leading-relaxed text-cream/70 sm:text-base"
-        >
-          {siteConfig.description}
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.5, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-10 flex flex-wrap items-center gap-4"
-        >
-          <Link href="#services" className={buttonVariants("secondary")}>
-            Explore Our Services
-          </Link>
-          <Link
-            href="#contact"
-            className={buttonVariants("outline", "border-cream/30 text-cream hover:border-cream hover:bg-cream/10")}
-          >
-            Book a Consultation
-          </Link>
-        </motion.div>
-      </motion.div>
-
+        <div className="relative aspect-[6/5] border border-line p-1.5 sm:aspect-[4/3] sm:p-2 lg:aspect-auto lg:min-h-[min(43rem,75svh)] lg:self-stretch">
+          <div className="absolute inset-1.5 overflow-hidden bg-surface sm:inset-2">
+            <Image
+              src={heroImage}
+              alt="Contemporary residence with a limestone facade and timber screens"
+              fill
+              loading="eager"
+              fetchPriority="high"
+              placeholder="blur"
+              sizes="(min-width: 1360px) 660px, (min-width: 1024px) 49vw, 92vw"
+              className="hero-image object-cover object-[63%_center]"
+            />
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

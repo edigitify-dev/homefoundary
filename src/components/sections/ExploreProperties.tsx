@@ -1,97 +1,84 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
-import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
-import { buttonVariants } from "@/components/ui/button";
+import { RevealText } from "@/components/ui/reveal-text";
 import { integratedServices } from "@/config/homepage";
-
-function SolutionCard({ solution, index }: { solution: (typeof integratedServices)[number]; index: number }) {
-  return (
-    <div className="group relative h-[70vh] w-[82vw] shrink-0 overflow-hidden rounded-[2rem] sm:w-[46vw] lg:h-[65vh] lg:w-[30vw]">
-      <Image
-        src={solution.image}
-        alt={solution.title}
-        fill
-        sizes="(min-width: 1024px) 30vw, 80vw"
-        className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
-
-      <span className="absolute right-6 top-6 rounded-full bg-cream/90 px-4 py-1.5 text-xs font-medium uppercase tracking-wide text-ink">
-        {solution.tag}
-      </span>
-
-      <div className="absolute inset-x-0 bottom-0 p-7">
-        <p className="text-xs font-medium uppercase tracking-[0.25em] text-sky-200">
-          Integrated Service 0{index + 1}
-        </p>
-        <h3 className="mt-2 font-display text-2xl font-medium text-cream">{solution.title}</h3>
-        <p className="mt-3 max-w-sm text-sm leading-relaxed text-cream/80">{solution.description}</p>
-      </div>
-    </div>
-  );
-}
+import { cn } from "@/lib/utils";
 
 export function ExploreProperties() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [distance, setDistance] = useState(1600);
-
-  useEffect(() => {
-    const measure = () => {
-      if (!trackRef.current) return;
-      const trackWidth = trackRef.current.scrollWidth;
-      setDistance(Math.max(trackWidth - window.innerWidth, 0));
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end end"],
-  });
-
-  const x = useTransform(scrollYProgress, [0, 1], [0, -distance]);
-  const progressWidth = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const [active, setActive] = useState(integratedServices[0].id);
 
   return (
-    <section
-      ref={sectionRef}
-      id="solutions"
-      className="relative bg-cream"
-      style={{ height: `calc(100vh + ${distance}px)` }}
-    >
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden py-16">
-        <div className="mx-auto mb-10 flex w-full max-w-7xl flex-wrap items-end justify-between gap-6 px-6 lg:px-10">
-          <div>
-            <p className="mb-5 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.35em] text-sky-600">
-              <span className="h-px w-10 bg-sky-500" />
-              Our solutions
-            </p>
-            <h2 className="max-w-lg font-display text-4xl font-medium text-ink sm:text-5xl">
-              Every discipline your project needs, under one roof.
-            </h2>
-          </div>
-          <Link href="#contact" className={buttonVariants("outline")}>
-            Get In Touch
-          </Link>
+    <section id="solutions" aria-labelledby="solutions-title" className="section-space bg-ivory">
+      <div className="site-shell grid gap-9 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-end lg:gap-16">
+        <div data-reveal="copy">
+          <p className="section-label text-ink-soft">Integrated solutions</p>
+          <h2 id="solutions-title" className="section-title mt-5 max-w-xl"><RevealText text="Expertise in every discipline." /></h2>
+          <p data-reveal-detail="" className="mt-5 max-w-lg text-sm leading-[1.85] text-ink-soft sm:text-base">
+            The specialist work behind every project, coordinated by one team.
+          </p>
+
+          <ul className="mt-7 border-t border-line sm:mt-9">
+            {integratedServices.map((solution, index) => {
+              const selected = solution.id === active;
+              const panelId = `solution-${solution.id}`;
+
+              return (
+                <li key={solution.id} data-reveal="card" data-reveal-delay={index || undefined} className="border-b border-line">
+                  <h3 data-reveal-layer="">
+                    <button
+                      type="button"
+                      onClick={() => setActive(solution.id)}
+                      aria-expanded={selected}
+                      aria-controls={panelId}
+                      className={cn(
+                        "flex min-h-12 w-full items-center justify-between gap-4 border-l-2 py-3 pr-3 pl-3 text-left font-display text-xl font-bold transition-colors hover:bg-surface/50 sm:pl-4 sm:text-2xl",
+                        selected ? "border-bronze bg-surface/40" : "border-transparent",
+                      )}
+                    >
+                      {solution.title}
+                      <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="size-4 shrink-0">
+                        <path d={selected ? "M4 10h12" : "M4 10h12M10 4v12"} stroke="currentColor" strokeWidth="1.25" />
+                      </svg>
+                    </button>
+                  </h3>
+                  <div
+                    id={panelId}
+                    aria-hidden={!selected}
+                    className={cn(
+                      "grid transition-[grid-template-rows] duration-300 ease-in-out motion-reduce:transition-none",
+                      selected ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+                    )}
+                  >
+                    <div className="min-h-0 overflow-hidden">
+                      <p className="border-l-2 border-bronze bg-surface/40 px-3 pb-4 text-sm leading-relaxed text-ink-soft sm:px-4">
+                        {solution.description}
+                      </p>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
-        <motion.div ref={trackRef} style={{ x }} className="flex gap-6 pl-6 lg:gap-8 lg:pl-10">
-          {integratedServices.map((solution, index) => (
-            <SolutionCard key={solution.id} solution={solution} index={index} />
-          ))}
-          <div className="w-6 shrink-0 lg:w-10" aria-hidden />
-        </motion.div>
-
-        <div className="mx-auto mt-10 w-full max-w-7xl px-6 lg:px-10">
-          <div className="h-px w-full bg-ink/10">
-            <motion.div style={{ width: progressWidth }} className="h-px bg-sky-500" />
+        <div data-reveal="media" data-reveal-delay="" className="relative aspect-[5/4] border border-line p-1.5 md:aspect-[8/5] lg:aspect-[5/4] lg:p-2">
+          <div aria-hidden="true" className="absolute inset-1.5 grid overflow-hidden bg-surface lg:inset-2">
+            {integratedServices.map((solution) => (
+              <div key={solution.id} data-active={solution.id === active} className="exchange-panel overflow-hidden bg-surface">
+                <div data-panel-image="" className="absolute inset-0 overflow-hidden">
+                  <Image
+                    src={solution.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 48vw, 92vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

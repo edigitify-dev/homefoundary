@@ -1,127 +1,60 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
-import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
+import { ArrowIcon } from "@/components/ui/icons";
+import { RevealText } from "@/components/ui/reveal-text";
 import { testimonials } from "@/config/homepage";
-import { cn } from "@/lib/utils";
 
-function Stars({ count }: { count: number }) {
-  return (
-    <div className="flex items-center justify-center gap-1 text-sand-300">
-      {Array.from({ length: count }).map((_, i) => (
-        <svg key={i} viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="currentColor">
-          <path d="M10 1.5l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z" />
-        </svg>
-      ))}
-    </div>
-  );
-}
+const controlClass = "grid size-11 place-items-center rounded-xs border border-espresso/35 transition-colors hover:border-espresso hover:bg-ivory";
 
 export function Testimonials() {
   const [index, setIndex] = useState(0);
+  const total = testimonials.length;
 
-  useEffect(() => {
-    const id = setInterval(() => {
-      setIndex((prev) => (prev + 1) % testimonials.length);
-    }, 6500);
-    return () => clearInterval(id);
-  }, []);
-
-  const current = testimonials[index];
+  function step(direction: number) {
+    setIndex((current) => (current + direction + total) % total);
+  }
 
   return (
-    <section className="relative isolate overflow-hidden bg-ink py-28 lg:py-36">
-      <AnimatePresence>
-        <motion.div
-          key={current.id}
-          initial={{ opacity: 0, scale: 1.1 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute inset-0 -z-10"
-        >
-          <Image
-            src={current.background}
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover"
-            priority
-          />
-        </motion.div>
-      </AnimatePresence>
-      <div className="absolute inset-0 -z-10 bg-ink/80" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/70 to-ink/50" />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_0%,var(--color-ink)_85%)]" />
-
-      <div className="relative mx-auto max-w-7xl px-6 text-center lg:px-10">
-        <p className="mb-6 flex items-center justify-center gap-3 text-xs font-medium uppercase tracking-[0.35em] text-sky-300">
-          <span className="h-px w-10 bg-sky-300/70" />
-          Client stories
-          <span className="h-px w-10 bg-sky-300/70" />
-        </p>
-        <h2 className="mx-auto max-w-xl font-display text-4xl font-medium text-cream sm:text-5xl">
-          Trusted by landowners, investors & partners.
-        </h2>
-
-        <div className="relative mt-16 min-h-[19rem] sm:min-h-[16rem]">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <Stars count={current.rating} />
-
-              <blockquote className="mx-auto mt-6 max-w-2xl font-display text-2xl italic leading-snug text-cream sm:text-3xl">
-                &ldquo;{current.quote}&rdquo;
-              </blockquote>
-
-              <div className="mt-7 flex items-center justify-center gap-3">
-                <div className="relative h-11 w-11 overflow-hidden rounded-full ring-2 ring-cream/25">
-                  <Image src={current.image} alt={current.name} fill sizes="44px" className="object-cover" />
-                </div>
-                <div className="text-left">
-                  <p className="text-sm font-medium text-cream">{current.name}</p>
-                  <p className="text-xs uppercase tracking-[0.2em] text-cream/50">{current.role}</p>
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+    <section aria-labelledby="testimonials-title" className="section-space border-t border-line bg-surface">
+      <div className="site-shell grid gap-9 md:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-16">
+        <div data-reveal="copy">
+          <p className="section-label text-ink-soft">Client stories</p>
+          <h2 id="testimonials-title" className="section-title mt-5 max-w-sm"><RevealText text="In our clients’ words." /></h2>
         </div>
 
-        <div className="mt-14 flex items-center justify-center gap-3 sm:gap-4">
-          {testimonials.map((testimonial, i) => (
-            <button
-              key={testimonial.id}
-              type="button"
-              onClick={() => setIndex(i)}
-              aria-label={`Show testimonial from ${testimonial.name}`}
-              className="relative shrink-0 overflow-hidden rounded-full transition-all duration-500"
-              style={{
-                width: i === index ? 52 : 40,
-                height: i === index ? 52 : 40,
-              }}
-            >
-              <Image src={testimonial.image} alt={testimonial.name} fill sizes="52px" className="object-cover" />
-              <span
-                className={cn(
-                  "absolute inset-0 rounded-full ring-2 transition-all duration-500",
-                  i === index ? "ring-sky-300" : "ring-transparent",
-                )}
-              />
-              <span
-                className={cn(
-                  "absolute inset-0 bg-ink transition-opacity duration-500",
-                  i === index ? "opacity-0" : "opacity-50 hover:opacity-20",
-                )}
-              />
+        <div data-reveal="copy" data-reveal-delay="" className="border-t border-bronze/65 pt-6 md:border-t-0 md:border-l md:pt-1 md:pl-9 lg:pl-12">
+          <div className="grid" aria-live="polite">
+            {testimonials.map((testimonial, quoteIndex) => (
+              <figure
+                key={testimonial.id}
+                aria-hidden={quoteIndex !== index}
+                data-active={quoteIndex === index}
+                className="exchange-panel flex flex-col bg-surface"
+              >
+                <blockquote data-panel-copy="" className="max-w-3xl font-display text-[clamp(1.85rem,3.6vw,3.45rem)] leading-[1.14] font-bold tracking-tight">
+                  &ldquo;{testimonial.quote}&rdquo;
+                </blockquote>
+                <figcaption data-panel-copy="" className="mt-6 text-sm text-ink-soft">
+                  <span className="block font-semibold text-ink">{testimonial.name}</span>
+                  <span className="mt-1 block">{testimonial.role}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-9">
+            <button type="button" aria-label="Previous testimonial" className={controlClass} onClick={() => step(-1)}>
+              <ArrowIcon className="size-4 rotate-180" />
             </button>
-          ))}
+            <button type="button" aria-label="Next testimonial" className={controlClass} onClick={() => step(1)}>
+              <ArrowIcon className="size-4" />
+            </button>
+            <span aria-hidden="true" className="ml-2 text-xs font-medium tracking-widest tabular-nums text-ink-soft">
+              {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+            </span>
+          </div>
         </div>
       </div>
     </section>

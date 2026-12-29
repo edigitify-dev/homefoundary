@@ -24,7 +24,6 @@ export interface FeatureItem {
 
 export interface SolutionItem {
   id: string;
-  tag: string;
   title: string;
   description: string;
   image: string;
@@ -37,12 +36,10 @@ export interface LegacyPartner {
   description: string;
   stat: string;
   statLabel: string;
-  image: string;
 }
 
 export interface ServiceItem {
   id: string;
-  index: string;
   title: string;
   description: string;
   points: string[];
@@ -54,7 +51,4 @@ export interface Testimonial {
   name: string;
   role: string;
   quote: string;
-  image: string;
-  background: string;
-  rating: number;
 }

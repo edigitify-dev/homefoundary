@@ -1,66 +1,59 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "motion/react";
-import Link from "next/link";
-import { useRef } from "react";
+import { useState } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
-import { MagneticButton } from "@/components/ui/magnetic-button";
+import { ArrowIcon } from "@/components/ui/icons";
+import { RevealText } from "@/components/ui/reveal-text";
+import { services } from "@/config/homepage";
 import { siteConfig } from "@/config/site";
 
-export function DVSNetworkCTA() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "center center"],
-  });
-
-  const scale = useTransform(scrollYProgress, [0, 1], [0.85, 1]);
-  const opacity = useTransform(scrollYProgress, [0, 1], [0.3, 1]);
+export function CTA() {
+  const [project, setProject] = useState("");
+  const service = services.find(({ id }) => id === project);
+  const subject = service ? `Project enquiry — ${service.title}` : "Project enquiry";
+  const body = [
+    `Hello ${siteConfig.name},`,
+    "",
+    `I'd like to talk about my project.${service ? ` I'm interested in ${service.title}.` : ""}`,
+    "",
+    "Project location:",
+    "What I'm planning:",
+    "Preferred timeline:",
+  ].join("\r\n");
+  const emailHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
   return (
-    <section
-      ref={sectionRef}
-      id="contact"
-      className="relative overflow-hidden bg-cream py-32 lg:py-40"
-    >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-32 top-0 h-[28rem] w-[28rem] bg-sky-300/40 blur-[90px] animate-blob"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-24 bottom-0 h-[24rem] w-[24rem] bg-sand-300/40 blur-[90px] animate-blob [animation-delay:-6s]"
-      />
+    <section id="contact" aria-labelledby="contact-title" className="overflow-hidden bg-espresso text-ivory">
+      <div className="site-shell grid items-center gap-4 py-6 sm:gap-5 sm:py-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
+        <div data-reveal="copy">
+          <h2 id="contact-title" className="text-[clamp(2rem,3.7vw,3.5rem)] leading-none tracking-tight"><RevealText text="Start your project." /></h2>
+          <a href={siteConfig.phoneHref} className="mt-1 inline-flex min-h-8 items-center gap-2 text-sm text-ivory/85 underline-offset-4 hover:text-ivory hover:underline">
+            {siteConfig.phone} <ArrowIcon className="size-3.5 -rotate-45" />
+          </a>
+        </div>
 
-      <div className="relative mx-auto max-w-7xl px-6 text-center lg:px-10">
-        <p className="mb-6 flex items-center justify-center gap-3 text-xs font-medium uppercase tracking-[0.35em] text-sky-600">
-          <span className="h-px w-10 bg-sky-500" />
-          The Address
-          <span className="h-px w-10 bg-sky-500" />
-        </p>
-
-        <motion.h2
-          style={{ scale, opacity }}
-          className="font-display text-4xl font-medium leading-tight text-ink sm:text-5xl lg:text-6xl"
-        >
-          Ready to build your next address with us?
-        </motion.h2>
-
-        <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-ink-soft sm:text-base">
-          Whether it&apos;s a collaboration, plot purchase, turnkey development, or
-          project management consultancy, our team responds within one business day.
-        </p>
-
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <MagneticButton>
-            <Link href={`mailto:${siteConfig.email}`} className={buttonVariants("primary")}>
-              Get In Touch
-            </Link>
-          </MagneticButton>
-          <Link href={siteConfig.phoneHref} className={buttonVariants("outline")}>
-            {siteConfig.phone}
-          </Link>
+        <div data-reveal="copy" data-reveal-delay="" className="grid min-w-0 gap-2.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:gap-3">
+          <div data-reveal-detail="" className="min-w-0">
+            <label htmlFor="inquiry-project" className="block text-xs font-medium text-ivory/90">Project type</label>
+            <div className="relative mt-1.5">
+              <select
+                id="inquiry-project"
+                value={project}
+                onChange={(event) => setProject(event.target.value)}
+                className="h-11 w-full appearance-none rounded-xs border border-ivory/45 bg-espresso pr-8 pl-3 text-sm text-ivory transition-colors [color-scheme:dark] hover:border-ivory"
+              >
+                <option value="">General enquiry</option>
+                {services.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
+              </select>
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2">
+                <path d="m5 8 5 5 5-5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
+          </div>
+          <a href={emailHref} data-reveal-detail="" className={buttonVariants("secondary", "group min-h-11 justify-between whitespace-nowrap sm:justify-center")}>
+            Open email draft <ArrowIcon className="size-4 shrink-0 -rotate-45 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" />
+          </a>
         </div>
       </div>
     </section>
