@@ -56,15 +56,15 @@ export function Header() {
             <Link
               key={href}
               href={href}
-              aria-current={href === pathname ? "page" : undefined}
-              className="py-2 text-sm font-medium underline-offset-8 hover:underline aria-[current=page]:underline"
+              aria-current={href === pathname ? "page" : pathname.startsWith(`${href}/`) ? "location" : undefined}
+              className="py-2 text-sm font-medium underline-offset-8 hover:underline aria-[current]:underline"
             >
               {title}
             </Link>
           ))}
         </nav>
 
-        <Link href="/#contact" className={buttonVariants("outline", "hidden min-h-10 border-current/45 px-4 text-xs text-current hover:border-current hover:bg-current/10 lg:inline-flex")}>
+        <Link href="/consultation" aria-current={pathname === "/consultation" ? "page" : undefined} className={buttonVariants("outline", "hidden min-h-10 border-current/45 px-4 text-xs text-current hover:border-current hover:bg-current/10 lg:inline-flex")}>
           Book a consultation
           <ArrowIcon className="size-4 -rotate-45" />
         </Link>
@@ -95,14 +95,14 @@ export function Header() {
             <Link
               key={href}
               href={href}
-              aria-current={href === pathname ? "page" : undefined}
+              aria-current={href === pathname ? "page" : pathname.startsWith(`${href}/`) ? "location" : undefined}
               onClick={() => setOpen(false)}
-              className="block border-b border-line py-3.5 font-display text-2xl font-normal decoration-bronze underline-offset-8 aria-[current=page]:underline"
+              className="block border-b border-line py-3.5 font-display text-2xl font-normal decoration-bronze underline-offset-8 aria-[current]:underline"
             >
               {title}
             </Link>
           ))}
-          <Link href="/#contact" onClick={() => setOpen(false)} className={buttonVariants("primary", "my-4")}>
+          <Link href="/consultation" aria-current={pathname === "/consultation" ? "page" : undefined} onClick={() => setOpen(false)} className={buttonVariants("primary", "my-4")}>
             Book a consultation <ArrowIcon className="size-4 -rotate-45" />
           </Link>
         </div>

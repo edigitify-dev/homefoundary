@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { ArrowIcon } from "@/components/ui/icons";
-import { mainNav, siteConfig, socialLinks } from "@/config/site";
+import { footerNav, siteConfig, socialLinks } from "@/config/site";
 
 const footerLink = "underline-offset-4 hover:text-ivory hover:underline";
 
@@ -21,7 +21,7 @@ export function Footer() {
           <nav data-reveal-detail="" aria-label="Footer navigation">
             <p className="text-xs font-medium tracking-widest uppercase text-ivory/80">Explore</p>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-ivory/80">
-              {mainNav.map(({ title, href }) => (
+              {footerNav.map(({ title, href }) => (
                 <li key={href}><Link href={href} className={footerLink}>{title}</Link></li>
               ))}
             </ul>

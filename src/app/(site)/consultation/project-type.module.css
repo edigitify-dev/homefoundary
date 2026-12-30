@@ -1,0 +1,42 @@
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .select,
+  .select::picker(select) {
+    appearance: base-select;
+  }
+
+  .select::picker-icon {
+    display: none;
+  }
+
+  .select::picker(select) {
+    box-sizing: border-box;
+    inline-size: anchor-size(width);
+    margin-block-start: 0.375rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.375rem;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    padding: 0.25rem;
+    box-shadow: 0 0.75rem 2rem rgb(59 42 34 / 12%);
+  }
+
+  .select option {
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-block-size: 2.75rem;
+    border-radius: 0.25rem;
+    padding: 0.625rem 0.75rem;
+    line-height: 1.4;
+    white-space: normal;
+  }
+
+  .select option:is(:hover, :focus-visible, :checked) {
+    background-color: var(--color-surface);
+    color: var(--color-espresso);
+  }
+
+  .select option::checkmark {
+    order: 1;
+  }
+}

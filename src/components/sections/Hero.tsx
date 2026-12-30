@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { CSSProperties } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -71,9 +72,9 @@ export function Hero() {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 md:justify-end">
-              <a href="#contact" className={buttonVariants("secondary")}>
+              <Link href="/consultation" className={buttonVariants("secondary")}>
                 Book a consultation <ArrowIcon className="size-4 shrink-0 -rotate-45" />
-              </a>
+              </Link>
               <a href="#services" className={buttonVariants("outline", "border-ivory/55 bg-black/20 text-ivory hover:border-ivory hover:bg-ivory/15")}>
                 Explore services
               </a>
