@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { ArrowIcon } from "@/components/ui/icons";
+import { ProjectTypeSelect } from "@/components/ui/project-type-select";
 import { RevealText } from "@/components/ui/reveal-text";
 import { services } from "@/config/homepage";
 import { siteConfig } from "@/config/site";
@@ -25,48 +25,28 @@ export function CTA() {
   const emailHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-hidden bg-espresso text-ivory">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20">
-        <Image
-          src="/illustrations/contact-background.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-right opacity-75"
-        />
-      </div>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-espresso via-espresso/50 to-espresso/30 lg:bg-linear-to-r lg:from-espresso lg:via-espresso/30 lg:to-espresso/10" />
-      <div className="site-shell section-space grid items-center gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-[8%]">
+    <section id="contact" aria-labelledby="contact-title" className="border-t border-line bg-[#f1e9dd] text-espresso">
+      <div className="site-shell grid gap-4 py-6 sm:py-7 md:grid-cols-[minmax(0,0.68fr)_minmax(0,1fr)] md:items-center md:gap-8">
         <div data-reveal="copy">
-          <p className="section-label text-ivory/80">Contact</p>
-          <h2 id="contact-title" className="home-heading mt-5 [text-wrap:initial]">
-            <RevealText text="Start your" />{" "}
-            <span className="block text-surface italic"><RevealText text="project." start={2} /></span>
+          <h2 id="contact-title" className="text-[clamp(1.8rem,3vw,2.65rem)] leading-[1.05] tracking-tight">
+            <RevealText text="Start your project." />
           </h2>
-          <a href={siteConfig.phoneHref} data-reveal-detail="" className="mt-5 inline-flex min-h-11 items-center gap-3 border-b border-ivory/45 text-sm font-medium">
+          <a href={siteConfig.phoneHref} data-reveal-detail="" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline decoration-bronze/70 underline-offset-4 hover:decoration-espresso">
             {siteConfig.phone} <ArrowIcon className="size-3.5 -rotate-45" />
           </a>
         </div>
 
-        <div data-reveal="copy" data-reveal-delay="" className="grid min-w-0 max-w-lg gap-4 rounded-lg border border-ivory/25 bg-espresso/85 p-5 sm:gap-5 sm:p-7 lg:max-w-none">
+        <div data-reveal="copy" data-reveal-delay="" className="grid min-w-0 gap-3 min-[34rem]:grid-cols-[minmax(0,1fr)_auto] min-[34rem]:items-end">
           <div data-reveal-detail="" className="min-w-0">
-            <label htmlFor="inquiry-project" className="block text-sm font-medium text-ivory/90">Project type</label>
-            <div className="relative mt-2">
-              <select
-                id="inquiry-project"
-                value={project}
-                onChange={(event) => setProject(event.target.value)}
-                className="h-12 w-full appearance-none rounded-xs border border-ivory/45 bg-espresso pr-8 pl-3 text-sm text-ivory transition-colors [color-scheme:dark] hover:border-ivory"
-              >
-                <option value="">General enquiry</option>
-                {services.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
-              </select>
-              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2">
-                <path d="m5 8 5 5 5-5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </div>
+            <label htmlFor="inquiry-project" className="mb-1.5 block text-xs font-medium">Project type</label>
+            <ProjectTypeSelect
+              id="inquiry-project"
+              emptyLabel="General enquiry"
+              value={project}
+              onChange={(event) => setProject(event.target.value)}
+            />
           </div>
-          <a href={emailHref} data-reveal-detail="" className={buttonVariants("secondary", "group justify-between whitespace-nowrap")}>
+          <a href={emailHref} data-reveal-detail="" className={buttonVariants("outline", "group min-h-11 w-fit gap-2.5 whitespace-nowrap px-4 sm:px-4")}>
             Open email draft <ArrowIcon className="size-4 shrink-0 -rotate-45 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" />
           </a>
         </div>

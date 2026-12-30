@@ -4,11 +4,6 @@ export interface NavItem {
   disabled?: boolean;
 }
 
-export interface SocialLink {
-  label: string;
-  href: string;
-}
-
 export interface StatItem {
   value: number;
   suffix?: string;

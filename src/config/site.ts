@@ -1,4 +1,4 @@
-import type { NavItem, SocialLink } from "@/types";
+import type { NavItem } from "@/types";
 
 const name = "Home Foundryy";
 
@@ -21,17 +21,8 @@ export const mainNav: NavItem[] = [
   { title: "Blogs", href: "/blogs" },
 ];
 
-export const footerNav: NavItem[] = [
-  { title: "About", href: "/about" },
-  { title: "Services", href: "/#services" },
-  { title: "Solutions", href: "/#solutions" },
-  { title: "Legacy", href: "/#legacy" },
-  { title: "Contact", href: "/#contact" },
-];
-
-export const socialLinks: SocialLink[] = [
-  { label: "Instagram", href: "https://instagram.com" },
-  { label: "LinkedIn", href: "https://linkedin.com" },
-  { label: "X", href: "https://x.com" },
-];
+export const consultationLink: NavItem = {
+  title: "Book a consultation",
+  href: "/consultation",
+};
 

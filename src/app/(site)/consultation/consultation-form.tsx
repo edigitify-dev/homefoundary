@@ -4,11 +4,9 @@ import { type FormEvent, useEffect, useRef, useState } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { ArrowIcon } from "@/components/ui/icons";
+import { ProjectTypeSelect } from "@/components/ui/project-type-select";
 import { services } from "@/config/homepage";
 import { siteConfig } from "@/config/site";
-import { cn } from "@/lib/utils";
-
-import styles from "./project-type.module.css";
 
 const fieldClass = "mt-2 min-h-12 w-full rounded-xs border border-line bg-white/65 px-3 py-2.5 text-base text-ink transition-colors placeholder:text-ink-soft/75 hover:border-bronze sm:text-sm";
 
@@ -88,23 +86,10 @@ export function ConsultationForm({ email }: { email?: string }) {
             Email address
             <input name="email" type="email" autoComplete="email" required maxLength={160} className={fieldClass} />
           </label>
-          <label className="block min-w-0 self-end text-sm font-medium">
-            Project type
-            <span className="group relative mt-2 block">
-              <select
-                name="project"
-                className={cn(fieldClass, "mt-0 block cursor-pointer appearance-none truncate bg-ivory/65 pr-12 focus:border-bronze", styles.select)}
-              >
-                <option value="">Still exploring</option>
-                {services.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
-              </select>
-              <span aria-hidden="true" className="pointer-events-none absolute inset-y-1.5 right-1.5 grid w-9 place-items-center rounded-xs bg-surface/65 text-espresso transition-colors group-hover:bg-surface group-focus-within:bg-surface">
-                <svg viewBox="0 0 20 20" fill="none" className="size-4 group-has-[:open]:rotate-180 motion-safe:transition-transform">
-                  <path d="m5.5 8 4.5 4.5L14.5 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-            </span>
-          </label>
+          <div className="min-w-0 self-end">
+            <label htmlFor="consultation-project" className="mb-2 block text-sm font-medium">Project type</label>
+            <ProjectTypeSelect id="consultation-project" name="project" emptyLabel="Still exploring" className="h-12" />
+          </div>
           <label className="block min-w-0 self-end text-sm font-medium">
             Project location <span className="font-normal text-ink-soft">(optional)</span>
             <input name="location" maxLength={120} placeholder="e.g. South Delhi" className={fieldClass} />

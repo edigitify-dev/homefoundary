@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { buttonVariants } from "@/components/ui/button";
 import { ArrowIcon } from "@/components/ui/icons";
-import { mainNav, siteConfig } from "@/config/site";
+import { consultationLink, mainNav, siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 export function Header() {
@@ -64,8 +64,8 @@ export function Header() {
           ))}
         </nav>
 
-        <Link href="/consultation" aria-current={pathname === "/consultation" ? "page" : undefined} className={buttonVariants("outline", "hidden min-h-10 border-current/45 px-4 text-xs text-current hover:border-current hover:bg-current/10 lg:inline-flex")}>
-          Book a consultation
+        <Link href={consultationLink.href} aria-current={pathname === consultationLink.href ? "page" : undefined} className={buttonVariants("outline", "hidden min-h-10 border-current/45 px-4 text-xs text-current hover:border-current hover:bg-current/10 lg:inline-flex")}>
+          {consultationLink.title}
           <ArrowIcon className="size-4 -rotate-45" />
         </Link>
 
@@ -102,8 +102,8 @@ export function Header() {
               {title}
             </Link>
           ))}
-          <Link href="/consultation" aria-current={pathname === "/consultation" ? "page" : undefined} onClick={() => setOpen(false)} className={buttonVariants("primary", "my-4")}>
-            Book a consultation <ArrowIcon className="size-4 -rotate-45" />
+          <Link href={consultationLink.href} aria-current={pathname === consultationLink.href ? "page" : undefined} onClick={() => setOpen(false)} className={buttonVariants("primary", "my-4")}>
+            {consultationLink.title} <ArrowIcon className="size-4 -rotate-45" />
           </Link>
         </div>
       </nav>
