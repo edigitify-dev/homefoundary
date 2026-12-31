@@ -2,9 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { BrandLogo } from "@/components/layout/brand-logo";
-import { buttonVariants } from "@/components/ui/button";
-import { ArrowIcon } from "@/components/ui/icons";
-import { consultationLink, mainNav, siteConfig } from "@/config/site";
+import { mainNav, siteConfig } from "@/config/site";
 
 export function Footer() {
   return (
@@ -29,27 +27,17 @@ export function Footer() {
             <p className="mt-5 max-w-64 text-sm leading-relaxed text-ivory/80">Real estate and construction in {siteConfig.location}.</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-2 sm:flex-col sm:items-start lg:flex-row lg:items-center">
-            <nav aria-label="Footer navigation">
-              <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-medium leading-snug text-ivory/85 sm:gap-x-6">
-                {mainNav.map(({ title, href }) => (
-                  <li key={href}>
-                    <Link href={href} className="inline-flex min-h-11 items-center decoration-[#c3a183] underline-offset-4 hover:text-ivory hover:underline">
-                      {title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <Link
-              href={consultationLink.href}
-              className={buttonVariants("outline", "group min-h-11 w-fit gap-4 border-[#c3a183]/65 px-4 text-ivory hover:border-[#c3a183] hover:bg-ivory hover:text-espresso sm:px-5")}
-            >
-              {consultationLink.title}
-              <ArrowIcon className="size-4 -rotate-45 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
-            </Link>
-          </div>
+          <nav aria-label="Footer navigation">
+            <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-medium leading-snug text-ivory/85 sm:gap-x-6">
+              {mainNav.map(({ title, href }) => (
+                <li key={href}>
+                  <Link href={href} className="inline-flex min-h-11 items-center decoration-[#c3a183] underline-offset-4 hover:text-ivory hover:underline">
+                    {title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-[#c3a183]/35 py-5 sm:py-6">
