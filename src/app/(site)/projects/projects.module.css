@@ -23,7 +23,7 @@
   line-height: 0.9;
 }
 
-.introTitle em {
+.introTitle > span {
   display: block;
   color: #76573c;
   font-weight: inherit;

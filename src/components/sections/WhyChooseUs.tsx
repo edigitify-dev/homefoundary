@@ -13,7 +13,7 @@ export function WhyChooseUs() {
             <p className="section-label text-ink-soft">Our approach</p>
             <h2 id="approach-title" className="home-heading mt-5 max-w-xl [text-wrap:initial]">
               <RevealText text="Considered" />{" "}
-              <span className="block italic text-espresso"><RevealText text="at every stage." start={1} /></span>
+              <span className="block text-espresso"><RevealText text="at every stage." start={1} /></span>
             </h2>
           </div>
           <div aria-hidden="true" data-reveal="media" data-reveal-delay="" className="relative mt-5 aspect-[2/1] max-w-2xl lg:mt-10">

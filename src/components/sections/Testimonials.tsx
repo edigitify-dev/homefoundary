@@ -36,7 +36,7 @@ export function Testimonials() {
                   data-active={quoteIndex === index}
                   className="exchange-panel flex min-w-0 flex-col bg-ivory"
                 >
-                  <blockquote data-panel-copy="" className="max-w-3xl font-display text-[clamp(1.8rem,3.75vw,3.8rem)] leading-[1.13] font-normal tracking-tight text-espresso italic">
+                  <blockquote data-panel-copy="" className="max-w-3xl font-display text-[clamp(1.8rem,3.75vw,3.8rem)] leading-[1.13] font-normal tracking-tight text-espresso">
                     &ldquo;{testimonial.quote}&rdquo;
                   </blockquote>
                   <figcaption data-panel-copy="" className="mt-6 text-sm text-ink-soft sm:mt-8">

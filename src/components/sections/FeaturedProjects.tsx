@@ -21,7 +21,7 @@ export function FeaturedProjects() {
             <p className="section-label text-ink-soft">Our legacy</p>
             <h2 id="legacy-title" className="home-heading mt-5 max-w-4xl [text-wrap:initial]">
               <RevealText text="Experience" />{" "}
-              <span className="block italic text-espresso"><RevealText text="behind the work." start={1} /></span>
+              <span className="block text-espresso"><RevealText text="behind the work." start={1} /></span>
             </h2>
           </div>
           <p data-reveal-detail="" className="max-w-sm pb-1 text-sm leading-[1.85] text-ink-soft sm:text-base">

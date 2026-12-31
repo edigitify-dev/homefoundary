@@ -56,7 +56,7 @@ export function Services() {
             <p className="section-label text-ivory/80">Our services</p>
             <h2 id="services-title" className="home-heading mt-5 [text-wrap:initial]">
               <span className="block"><RevealText text="From the first plot" /></span>{" "}
-              <span className="block italic text-surface"><RevealText text="to the final detail." start={4} /></span>
+              <span className="block text-surface"><RevealText text="to the final detail." start={4} /></span>
             </h2>
           </div>
           <p data-reveal-detail="" className="max-w-sm pb-1 text-sm leading-[1.85] text-ivory/85 sm:text-base">

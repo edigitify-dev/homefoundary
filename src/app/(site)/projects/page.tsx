@@ -23,7 +23,7 @@ export default function ProjectsPage() {
           <div className="hero-enter">
             <p className={styles.eyebrow}>The project collection</p>
             <h1 id="projects-heading" className={styles.introTitle}>
-              Homes with a <em>sense of place.</em>
+              Homes with a <span>sense of place.</span>
             </h1>
           </div>
           <div className={styles.introAside}>

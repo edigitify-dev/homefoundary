@@ -27,7 +27,7 @@ export function ExploreProperties() {
             <p className="section-label text-ink-soft">Integrated solutions</p>
             <h2 id="solutions-title" className="home-heading mt-5 [text-wrap:initial]">
               <RevealText text="Expertise in" />{" "}
-              <span className="block italic text-espresso"><RevealText text="every discipline." start={2} /></span>
+              <span className="block text-espresso"><RevealText text="every discipline." start={2} /></span>
             </h2>
           </div>
           <div data-reveal="copy" className="lg:self-end lg:pb-1">

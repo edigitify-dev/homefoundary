@@ -31,10 +31,10 @@ export function Hero() {
               sizes={heroImageSizes}
               className="object-cover"
             />
-            <div className="absolute top-[42.75%] left-1/2 -translate-x-1/2 -translate-y-full">
+            <div className="absolute top-[42.05%] left-1/2 -translate-x-1/2 -translate-y-full sm:top-[42.75%]">
               <h1 id="home-title" className="hero-headline text-center text-[clamp(2.6rem,7.2vw,8.25rem)] leading-[0.9] tracking-[-0.055em] whitespace-nowrap">
                 <span className="block text-[0.78em]">The art of</span>{" "}
-                <span className="block italic">crafting homes.</span>
+                <span className="block">crafting homes.</span>
               </h1>
             </div>
             <div aria-hidden="true" className="hero-building-mask pointer-events-none absolute inset-0">

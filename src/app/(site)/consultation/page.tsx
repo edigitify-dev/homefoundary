@@ -17,7 +17,7 @@ export default function ConsultationPage() {
       <div className="site-shell grid gap-8 py-10 sm:gap-10 sm:py-14 lg:grid-cols-[minmax(0,0.84fr)_minmax(0,1fr)] lg:gap-[8%] lg:py-17">
         <div className="hero-enter">
           <h1 id="consultation-heading" className="text-[clamp(3.1rem,6.2vw,6.25rem)] leading-[0.92] tracking-[-0.045em]">
-            Book a <em className="block text-espresso">consultation.</em>
+            Book a <span className="block text-espresso">consultation.</span>
           </h1>
           <p className="mt-5 max-w-sm text-sm leading-[1.8] text-ink-soft sm:mt-6 sm:text-base">
             Whether you’re exploring a plot or ready to build, tell us where you are and what you’d like to achieve.

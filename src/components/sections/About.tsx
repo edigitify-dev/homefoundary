@@ -13,7 +13,7 @@ export function About() {
           <p className="section-label text-ink-soft">About {siteConfig.name}</p>
           <h2 id="about-title" className="home-heading mt-5 max-w-xl [text-wrap:initial] lg:text-[clamp(3.5rem,5.1vw,5.2rem)]">
             <span className="block"><RevealText text="Local knowledge." /></span>{" "}
-            <span className="block italic text-espresso"><RevealText text="A lasting perspective." start={2} /></span>
+            <span className="block text-espresso"><RevealText text="A lasting perspective." start={2} /></span>
           </h2>
           <div data-reveal-detail="" className="mt-6 max-w-lg space-y-4 text-sm leading-[1.85] text-ink-soft sm:text-base">
             <p>

@@ -23,7 +23,7 @@ export default function BlogsPage() {
         <div className="site-shell pt-12 pb-14 sm:pt-16 lg:pt-20 lg:pb-20">
           <div className="hero-enter grid items-end gap-5 border-b border-line pb-7 md:grid-cols-[minmax(0,1fr)_minmax(0,0.34fr)] md:gap-8 lg:pb-9">
             <h1 id="blogs-heading" className="home-heading">
-              The Foundryy <em className="text-espresso">Journal</em>
+              The Foundryy <span className="text-espresso">Journal</span>
             </h1>
             <p className="max-w-xs text-sm leading-[1.75] text-ink-soft sm:text-base">
               On finding land, planning a home, and getting the details right.

@@ -36,7 +36,7 @@ export default function ComingSoonPage() {
         <div className="max-w-2xl">
           <h1 id="coming-soon-heading" className="hero-enter text-[clamp(2.8rem,8vw,8rem)] leading-[0.91] tracking-[-0.045em] [--hero-delay:90ms]">
             <span className="block">Under</span>{" "}
-            <span className="block italic">construction</span>
+            <span className="block">construction</span>
           </h1>
           <p className="hero-enter mt-6 max-w-md text-sm leading-[1.8] text-ivory/90 [--hero-delay:170ms] sm:text-base">
             Our new website will be online soon.

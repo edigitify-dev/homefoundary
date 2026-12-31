@@ -138,7 +138,7 @@ export default function AboutPage() {
             <p className="section-label text-ink-soft">Industry experience</p>
             <h2 id="experience-heading" className="section-title mt-5">
               <RevealText text="The work that" />{" "}
-              <span className="block italic text-espresso"><RevealText text="shaped us." start={3} /></span>
+              <span className="block text-espresso"><RevealText text="shaped us." start={3} /></span>
             </h2>
           </div>
 
@@ -178,7 +178,7 @@ export default function AboutPage() {
             <p className="section-label text-ivory/85">Local expertise</p>
             <h2 id="local-heading" className="home-heading mt-4">
               <RevealText text="Built for" />{" "}
-              <span className="block italic"><RevealText text="South Delhi." start={2} /></span>
+              <span className="block"><RevealText text="South Delhi." start={2} /></span>
             </h2>
           </div>
           <div data-reveal="copy" data-reveal-delay="" className="border-t border-ivory/40 pt-4 lg:mb-1">
